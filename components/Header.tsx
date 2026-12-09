@@ -22,6 +22,7 @@ export default function Header() {
           ))}
         </nav>
         <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+          <Link href="/konto" style={{ fontSize: 14.5, fontWeight: 600, color: "#0b1220" }}>Login</Link>
           <Link href="/mini-audit" className="btn" style={{ padding: "9px 16px", fontSize: 14 }}>Mini-Audit buchen</Link>
         </div>
       </div>

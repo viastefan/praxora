@@ -11,7 +11,7 @@ export default function Footer() {
           </div>
           <div><h4>Leistungen</h4><Link href="/leistungen">Kunden-App</Link><Link href="/leistungen">Backend &amp; Kalender</Link><Link href="/leistungen">Terminbuchung</Link><Link href="/leistungen">Website &amp; SEO</Link></div>
           <div><h4>Branchen</h4><Link href="/branchen">Physiotherapie</Link><Link href="/branchen">Zahnarztpraxen</Link><Link href="/branchen">Hausarztpraxen</Link><Link href="/branchen">Immobilienbüros</Link><Link href="/branchen">Massage &amp; Wellness</Link></div>
-          <div><h4>Service</h4><Link href="/mini-audit">Mini-Audit anfragen</Link><Link href="/preise">Preise</Link><Link href="/blog">Blog</Link><Link href="/impressum">Impressum</Link><Link href="/datenschutz">Datenschutz</Link><Link href="/agb">AGB</Link></div>
+          <div><h4>Service</h4><Link href="/mini-audit">Mini-Audit anfragen</Link><Link href="/konto">Kundenkonto &amp; Projekte</Link><Link href="/admin">Admin-Panel (Posteingang)</Link><Link href="/preise">Preise</Link><Link href="/blog">Blog</Link><Link href="/impressum">Impressum</Link><Link href="/datenschutz">Datenschutz</Link><Link href="/agb">AGB</Link></div>
         </div>
         <div style={{ borderTop: "1px solid #e6e9f0", marginTop: 40, paddingTop: 22 }}>
           <strong style={{ color: "#0b1220" }}>Fragen zu einem Projekt?</strong>

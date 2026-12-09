@@ -1,16 +1,181 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
+import {
+  APPOINTMENT_SUGGESTIONS,
+  buildReplyEmail,
+  ensureProjectForLead,
+  loadMailSettings,
+  PROBLEM_SUGGESTIONS,
+  saveLead,
+  type Branch,
+  type Lead,
+} from "../lib/leads";
+
+const BRANCHES: Branch[] = ["Praxis", "Immobilienbüro", "Massage & Wellness"];
+const STEPS = ["Branche", "Name", "Betrieb", "E-Mail", "Telefon", "Problem", "Wunschtermin"];
+
 export default function MiniAuditForm({ branch = "" }: { branch?: string }) {
-  const [sent, setSent] = useState(false);
-  if (sent) return <div className="card"><h3>Danke — Anfrage angekommen.</h3><p>Wir melden uns innerhalb von 1 Werktag mit deinem kostenlosen Mini-Audit.</p></div>;
+  const [step, setStep] = useState(0);
+  const [data, setData] = useState({
+    branch: (branch as Branch) || ("" as Branch | ""),
+    name: "",
+    business: "",
+    email: "",
+    phone: "",
+    problem: "",
+    preferredAppointment: "",
+  });
+  const [done, setDone] = useState<Lead | null>(null);
+
+  const set = (patch: Partial<typeof data>) => setData((d) => ({ ...d, ...patch }));
+  const canNext =
+    step === 0 ? !!data.branch
+    : step === 1 ? data.name.trim().length > 1
+    : step === 2 ? data.business.trim().length > 1
+    : step === 3 ? /^\S+@\S+\.\S+$/.test(data.email)
+    : step === 4 ? true
+    : step === 5 ? data.problem.trim().length > 2
+    : data.preferredAppointment.trim().length > 2;
+
+  function submit() {
+    const lead: Lead = {
+      id: `lead-${Date.now().toString(36)}`,
+      createdAt: new Date().toISOString(),
+      branch: data.branch,
+      name: data.name.trim(),
+      business: data.business.trim(),
+      email: data.email.trim(),
+      phone: data.phone.trim(),
+      problem: data.problem.trim(),
+      preferredAppointment: data.preferredAppointment.trim(),
+      status: "Neu",
+      replyEmail: "",
+    };
+    lead.replyEmail = buildReplyEmail(lead);
+    saveLead(lead);
+    ensureProjectForLead(lead);
+    setDone(lead);
+  }
+
+  if (done) {
+    const mail = loadMailSettings();
+    return (
+      <div>
+        <div className="card">
+          <span className="pill">Anfrage ist da — danke!</span>
+          <h3 style={{ marginTop: 12 }}>Deine individuelle Antwort ist fertig.</h3>
+          <p style={{ marginTop: 8 }}>
+            Wir haben dir eine E-Mail erstellt — mit deiner Branche, deinem Problem, deinem Wunschtermin
+            ({done.preferredAppointment}), den nächsten Schritten und den Preisen im Überblick.{" "}
+            {mail.resendKeyConfigured
+              ? "Sie wird an dich und an Praxio geschickt."
+              : "Hinweis (Demo): In dieser statischen Version wird die E-Mail als Entwurf erzeugt und im Admin-Panel gespeichert — der echte Versand über Resend startet, sobald der Resend-Key im Admin-Panel eingetragen ist."}
+          </p>
+          <div style={{ marginTop: 20, background: "#f5f5f7", borderRadius: 16, padding: 18, whiteSpace: "pre-wrap", fontSize: 14, lineHeight: 1.6 }}>
+            {done.replyEmail}
+          </div>
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 20 }}>
+            <Link href="/konto" className="btn">Konto erstellen &amp; Projekt ansehen</Link>
+            <Link href="/preise" className="btn ghost">Preise ansehen</Link>
+          </div>
+          <p style={{ fontSize: 13, color: "#5b6472", marginTop: 14 }}>
+            Mit einem Konto findest du dein Projekt „{done.business}“ aufgelistet und kannst es bearbeiten.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const progress = Math.round(((step + 1) / (STEPS.length + 1)) * 100);
+
   return (
-    <form onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-      <div className="field"><label htmlFor="name">Name</label><input id="name" required placeholder="Dein Name" /></div>
-      <div className="field"><label htmlFor="email">E-Mail</label><input id="email" type="email" required placeholder="name@praxis.de" /></div>
-      <div className="field"><label htmlFor="branch">Branche</label><select id="branch" defaultValue={branch}><option value="">Bitte wählen</option><option>Praxis</option><option>Immobilienbüro</option><option>Massage &amp; Wellness</option></select></div>
-      <div className="field"><label htmlFor="msg">Wo verlierst du gerade Anfragen?</label><textarea id="msg" rows={4} placeholder="z. B. Telefon klingelt während der Behandlung …" /></div>
-      <button className="btn" type="submit">Kostenlosen Mini-Audit anfragen</button>
-      <p style={{ fontSize: 13, color: "#5b6472", marginTop: 12 }}>Kein Verkaufsdruck. Deine Daten werden nur zur Beantwortung deiner Anfrage genutzt.</p>
-    </form>
+    <div>
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#5b6472", marginBottom: 8 }}>
+        <span>Schritt {step + 1} von {STEPS.length + 1} · {STEPS[step] || "Zusammenfassung"}</span>
+        <span>{progress} %</span>
+      </div>
+      <div style={{ height: 6, background: "#eef1f6", borderRadius: 999, overflow: "hidden", marginBottom: 28 }}>
+        <div style={{ width: `${progress}%`, height: "100%", background: "#2563eb", borderRadius: 999, transition: "width .3s" }} />
+      </div>
+
+      {step === 0 && (
+        <div>
+          <h3 style={{ fontSize: 26 }}>In welcher Branche bist du?</h3>
+          <div className="grid3" style={{ marginTop: 20 }}>
+            {BRANCHES.map((b) => (
+              <button key={b} type="button" onClick={() => set({ branch: b })}
+                style={{ textAlign: "left", cursor: "pointer", borderRadius: 20, padding: 20, border: data.branch === b ? "2px solid #2563eb" : "1px solid #e6e9f0", background: data.branch === b ? "#eef4ff" : "#fff", font: "inherit", fontWeight: 600 }}>
+                {b}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      {step === 1 && (
+        <div className="field"><label htmlFor="name">Wie heißt du?</label>
+          <input id="name" autoFocus value={data.name} onChange={(e) => set({ name: e.target.value })} placeholder="Dein Name" />
+        </div>
+      )}
+      {step === 2 && (
+        <div className="field"><label htmlFor="business">Wie heißt dein Betrieb?</label>
+          <input id="business" autoFocus value={data.business} onChange={(e) => set({ business: e.target.value })} placeholder="z. B. Physiotherapie Thiele" />
+        </div>
+      )}
+      {step === 3 && (
+        <div className="field"><label htmlFor="email">An welche E-Mail schicken wir deine Antwort?</label>
+          <input id="email" type="email" autoFocus value={data.email} onChange={(e) => set({ email: e.target.value })} placeholder="name@praxis.de" />
+        </div>
+      )}
+      {step === 4 && (
+        <div className="field"><label htmlFor="phone">Telefon <span style={{ fontWeight: 400, color: "#5b6472" }}>(optional)</span></label>
+          <input id="phone" autoFocus value={data.phone} onChange={(e) => set({ phone: e.target.value })} placeholder="Für Rückfragen, wenn du magst" />
+        </div>
+      )}
+      {step === 5 && (
+        <div>
+          <label>Was ist dein größtes Problem heute?</label>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+            {(PROBLEM_SUGGESTIONS[data.branch] || []).map((s) => (
+              <button key={s} type="button" onClick={() => set({ problem: s })}
+                style={{ cursor: "pointer", borderRadius: 999, padding: "9px 14px", border: data.problem === s ? "2px solid #2563eb" : "1px solid #e6e9f0", background: data.problem === s ? "#eef4ff" : "#fff", font: "inherit", fontSize: 14 }}>{s}</button>
+            ))}
+          </div>
+          <textarea rows={3} style={{ marginTop: 14 }} value={data.problem} onChange={(e) => set({ problem: e.target.value })} placeholder="Oder schreib es in eigenen Worten …" />
+        </div>
+      )}
+      {step === 6 && (
+        <div>
+          <label>Wann passt dir das Mini-Audit-Gespräch?</label>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+            {APPOINTMENT_SUGGESTIONS.map((s) => (
+              <button key={s} type="button" onClick={() => set({ preferredAppointment: s })}
+                style={{ cursor: "pointer", borderRadius: 999, padding: "9px 14px", border: data.preferredAppointment === s ? "2px solid #2563eb" : "1px solid #e6e9f0", background: data.preferredAppointment === s ? "#eef4ff" : "#fff", font: "inherit", fontSize: 14 }}>{s}</button>
+            ))}
+          </div>
+          <input style={{ marginTop: 14 }} value={data.preferredAppointment} onChange={(e) => set({ preferredAppointment: e.target.value })} placeholder="Oder genauer Wunschtermin …" />
+        </div>
+      )}
+      {step === 7 && (
+        <div>
+          <h3 style={{ fontSize: 26 }}>Passt das so?</h3>
+          <div className="card" style={{ marginTop: 16 }}>
+            {([["Branche", data.branch], ["Name", data.name], ["Betrieb", data.business], ["E-Mail", data.email], ["Telefon", data.phone || "—"], ["Größtes Problem", data.problem], ["Wunschtermin", data.preferredAppointment]] as const).map(([k, v]) => (
+              <p key={k} style={{ padding: "8px 0", borderBottom: "1px solid #eef1f6" }}><b>{k}:</b> {v}</p>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div style={{ display: "flex", gap: 12, marginTop: 28 }}>
+        {step > 0 && <button type="button" className="btn ghost" onClick={() => setStep(step - 1)}>Zurück</button>}
+        {step < 7 && <button type="button" className="btn" disabled={!canNext} onClick={() => setStep(step + 1)} style={{ opacity: canNext ? 1 : 0.5 }}>
+          {step === 4 ? "Weiter" : "Weiter"}
+        </button>}
+        {step === 7 && <button type="button" className="btn" onClick={submit}>Anfrage absenden</button>}
+        {step === 4 && <button type="button" className="btn ghost" onClick={() => { set({ phone: "" }); setStep(5); }}>Überspringen</button>}
+      </div>
+      <p style={{ fontSize: 13, color: "#5b6472", marginTop: 14 }}>Kein Verkaufsdruck. Deine Daten werden nur zur Beantwortung deiner Anfrage genutzt. Demo-Hinweis: In dieser statischen Version werden Anfragen lokal in deinem Browser gespeichert.</p>
+    </div>
   );
 }
