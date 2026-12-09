@@ -1,6 +1,9 @@
 "use client";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { clearAccount, loadAccount, type Account } from "../lib/leads";
+
 const links = [
   { href: "/", label: "Start" },
   { href: "/leistungen", label: "Leistungen" },
@@ -8,22 +11,92 @@ const links = [
   { href: "/blog", label: "Blog" },
   { href: "/preise", label: "Preise" },
 ];
+
 export default function Header() {
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [account, setAccount] = useState<Account | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setAccount(loadAccount());
+    const onStorage = () => setAccount(loadAccount());
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, []);
+
+  const initials = account
+    ? account.name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()
+    : "";
+
   return (
-    <header style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 40, background: "rgba(255,255,255,.86)", backdropFilter: "blur(16px)", borderBottom: "1px solid #e6e9f0" }}>
-      <div className="container" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: 62 }}>
-        <Link href="/" style={{ display: "flex", alignItems: "center", gap: 9, fontWeight: 700, fontSize: 19, letterSpacing: "-.01em" }}>
-          <img src="/logo.svg" alt="Praxio Logo" width={26} height={26} /> Praxio
+    <header className={scrolled ? "site-header scrolled" : "site-header"}>
+      <div className="header-inner">
+        <Link href="/" className="brand">
+          <img src="/logo.svg" alt="Praxio Logo" width={30} height={30} />
+          <span className="brand-name">Praxio</span>
+          <span className="dach-pill">DACH</span>
         </Link>
-        <nav style={{ display: "flex", gap: 4, alignItems: "center" }}>
+        <nav className="main-nav">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} style={{ padding: "7px 13px", borderRadius: 999, fontSize: 14.5, fontWeight: pathname === l.href ? 700 : 500, color: pathname === l.href ? "#0b1220" : "#5b6472", background: pathname === l.href ? "#f0f2f6" : "transparent" }}>{l.label}</Link>
+            <Link key={l.href} href={l.href} className={pathname === l.href ? "nav-link active" : "nav-link"}>
+              {l.label}
+            </Link>
           ))}
         </nav>
-        <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-          <Link href="/konto" style={{ fontSize: 14.5, fontWeight: 600, color: "#0b1220" }}>Login</Link>
-          <Link href="/mini-audit" className="btn" style={{ padding: "9px 16px", fontSize: 14 }}>Mini-Audit buchen</Link>
+        <div className="header-actions">
+          {account ? (
+            <div className="profile-wrap" ref={menuRef}>
+              <button
+                type="button"
+                className="avatar"
+                aria-label={`Profil von ${account.name}`}
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen((o) => !o)}
+              >
+                {initials || "P"}
+              </button>
+              {menuOpen && (
+                <div className="profile-pop">
+                  <div className="profile-pop-head">
+                    <span className="avatar small">{initials || "P"}</span>
+                    <div><strong>{account.name}</strong><span>{account.email}</span></div>
+                  </div>
+                  <Link href="/konto" onClick={() => setMenuOpen(false)}>Profil</Link>
+                  <Link href="/konto" onClick={() => setMenuOpen(false)}>Meine Projekte</Link>
+                  <Link href="/konto" onClick={() => setMenuOpen(false)}>Konto-Einstellungen</Link>
+                  <button
+                    type="button"
+                    onClick={() => { clearAccount(); setAccount(null); setMenuOpen(false); }}
+                  >
+                    Abmelden
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <Link href="/konto" className="login-link">Login</Link>
+          )}
+          <Link href="/mini-audit" className="btn mini-audit-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4.5V3h6v1.5" /><path d="M9 10h6M9 14h4" /></svg>
+            Mini-Audit buchen
+          </Link>
         </div>
       </div>
     </header>
