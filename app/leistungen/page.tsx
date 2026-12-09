@@ -17,27 +17,27 @@ export default function Leistungen() {
   return (
     <>
       <section><div className="container">
-        <h1 style={{ fontSize: 44, lineHeight: 1.06, letterSpacing: "-.03em" }}>Alles aus einer Hand.<br />Website, App und Backend.</h1>
-        <p className="lead" style={{ marginTop: 14, maxWidth: 720 }}>Ein System statt fünf Tools. Wir bauen, was deine Branche braucht — und betreuen es danach weiter.</p>
-        <div className="grid3" style={{ marginTop: 40 }}>
+        <h1 style={{ fontSize: 36, lineHeight: 1.1, letterSpacing: "-.04em", fontWeight: 600 }}>Alles aus einer Hand.<br />Website, App und Backend.</h1>
+        <p className="lead" style={{ marginTop: 10, maxWidth: 720 }}>Ein System statt fünf Tools. Wir bauen, was deine Branche braucht — und betreuen es danach weiter.</p>
+        <div className="grid3" style={{ marginTop: 32 }}>
           {items.map((i) => (
             <div className="branch" key={i.t}><img src={i.img} alt={i.t} /><h3>{i.t}</h3><p>{i.d}</p></div>
           ))}
         </div>
       </div></section>
       <section><div className="container">
-        <h2 style={{ fontSize: 32, lineHeight: 1.08, letterSpacing: "-.02em" }}>So läuft es ab.</h2>
-        <div className="steps" style={{ marginTop: 28 }}>
+        <h2 style={{ fontSize: 26, lineHeight: 1.15, letterSpacing: "-.03em", fontWeight: 600 }}>So läuft es ab.</h2>
+        <div className="steps" style={{ marginTop: 24 }}>
           {steps.map((s) => (
             <div className="step" key={s.n}><b>{s.n}</b><h3>{s.t}</h3><p>{s.d}</p></div>
           ))}
         </div>
-        <p style={{ marginTop: 32 }}><Link href="/mini-audit" className="btn">Mini-Audit buchen</Link></p>
+        <p style={{ marginTop: 24 }}><Link href="/mini-audit" className="btn">Mini-Audit buchen</Link></p>
       </div></section>
       <section><div className="container">
-        <h2 style={{ fontSize: 32, lineHeight: 1.08, letterSpacing: "-.02em" }}>Was kostet das?</h2>
+        <h2 style={{ fontSize: 26, lineHeight: 1.15, letterSpacing: "-.03em", fontWeight: 600 }}>Was kostet das?</h2>
         <p className="lead" style={{ marginTop: 10 }}>Pilot kostenlos bzw. stark reduziert. Danach Betrieb ab 149 € / Monat, Setup 1.490 € einmalig — alle Preise offen auf der Preis-Seite.</p>
-        <p style={{ marginTop: 20 }}><Link href="/preise" className="btn ghost">Preise ansehen</Link></p>
+        <p style={{ marginTop: 16 }}><Link href="/preise" className="btn ghost">Preise ansehen</Link></p>
       </div></section>
     </>
   );

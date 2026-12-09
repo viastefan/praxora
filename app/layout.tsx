@@ -4,7 +4,7 @@ import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import CookieBanner from "../components/CookieBanner";
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", weight: ["400","500","600"] });
 export const metadata: Metadata = {
   title: "Praxio — Dein Betrieb. Deine App. Dein Backend.",
   description: "Praxio baut individuelle Apps, Backends und Terminbuchung für Praxen, Immobilienbüros und Massage- & Wellness-Studios in Deutschland, Österreich und der Schweiz.",

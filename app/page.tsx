@@ -32,53 +32,66 @@ export default function Home() {
       <BookSection />
 
       <section id="branchen"><div className="container">
-        <h2 style={{ fontSize: 32, letterSpacing: "-.02em", lineHeight: 1.08 }}>Gebaut für drei Branchen.<br />Bis ins Detail.</h2>
+        <h2 style={{ fontSize: 28, letterSpacing: "-.03em", lineHeight: 1.15, fontWeight: 600 }}>Gebaut für drei Branchen.<br />Bis ins Detail.</h2>
         <p className="lead" style={{ marginTop: 10 }}>Jede Branche bekommt die App und das Backend, die sie wirklich braucht.</p>
-        <div className="grid3" style={{ marginTop: 32 }}>
-          <div className="branch"><img src={HERO_IMAGES.PRAXIS} alt="Praxis — Patientin bucht ihren Termin in der App" /><h3>Praxen</h3><div className="mini-tags"><span>Physio</span><span>Zahnarzt</span><span>Hausarzt</span></div><p>Terminbuchung, Rezept-Upload und Anamnese — als eigene App mit Backend für Kalender und Warteliste.</p><p style={{ marginTop: 12 }}><Link href="/mini-audit" style={{ color: "#2563eb", fontWeight: 650 }}>Mini-Audit für Praxen starten →</Link></p></div>
-          <div className="branch"><img src={HERO_IMAGES.APP} alt="Immobilienbüro — Besichtigung wird in der App gebucht" /><h3>Immobilienbüros</h3><div className="mini-tags"><span>Makler</span><span>Verwaltung</span><span>Besichtigung</span></div><p>Besichtigungen, die Interessenten selbst buchen — jede Anfrage landet sortiert in deinem Backend.</p><p style={{ marginTop: 12 }}><Link href="/mini-audit" style={{ color: "#2563eb", fontWeight: 650 }}>Mini-Audit für Immobilienbüros starten →</Link></p></div>
-          <div className="branch"><img src={HERO_IMAGES.BACKEND} alt="Massage-Studio — Kalender und Nachrücker im Dashboard" /><h3>Massage &amp; Wellness</h3><div className="mini-tags"><span>Studios</span><span>Therapeuten</span><span>Gutscheine</span></div><p>Behandlungen und Gutscheine online buchen, Stammkunden automatisch erinnern — kein Termin bleibt leer.</p><p style={{ marginTop: 12 }}><Link href="/mini-audit" style={{ color: "#2563eb", fontWeight: 650 }}>Mini-Audit für Massage &amp; Wellness starten →</Link></p></div>
+        <div className="grid3" style={{ marginTop: 24 }}>
+          <div className="branch"><img src={HERO_IMAGES.PRAXIS} alt="Praxis — Patientin bucht ihren Termin in der App" /><h3>Praxen</h3><div className="mini-tags"><span>Physio</span><span>Zahnarzt</span><span>Hausarzt</span></div><p>Terminbuchung, Rezept-Upload und Anamnese — als eigene App mit Backend für Kalender und Warteliste.</p><p style={{ marginTop: 8 }}><Link href="/mini-audit" style={{ color: "#2563eb", fontWeight: 500 }}>Mini-Audit für Praxen starten →</Link></p></div>
+          <div className="branch"><img src={HERO_IMAGES.APP} alt="Immobilienbüro — Besichtigung wird in der App gebucht" /><h3>Immobilienbüros</h3><div className="mini-tags"><span>Makler</span><span>Verwaltung</span><span>Besichtigung</span></div><p>Besichtigungen, die Interessenten selbst buchen — jede Anfrage landet sortiert in deinem Backend.</p><p style={{ marginTop: 8 }}><Link href="/mini-audit" style={{ color: "#2563eb", fontWeight: 500 }}>Mini-Audit für Immobilienbüros starten →</Link></p></div>
+          <div className="branch"><img src={HERO_IMAGES.BACKEND} alt="Massage-Studio — Kalender und Nachrücker im Dashboard" /><h3>Massage &amp; Wellness</h3><div className="mini-tags"><span>Studios</span><span>Therapeuten</span><span>Gutscheine</span></div><p>Behandlungen und Gutscheine online buchen, Stammkunden automatisch erinnern — kein Termin bleibt leer.</p><p style={{ marginTop: 8 }}><Link href="/mini-audit" style={{ color: "#2563eb", fontWeight: 500 }}>Mini-Audit für Massage &amp; Wellness starten →</Link></p></div>
         </div>
       </div></section>
 
       <section className="app-section"><div className="container"><div className="app-grid">
         <div>
           <h2>Die App sieht aus wie dein Betrieb, nicht wie eine fremde Plattform.</h2>
-          <p className="lead" style={{ marginTop: 12 }}>Dein Logo, deine Farben, deine Abläufe. Patienten buchen, laden ihr Rezept hoch und bekommen ihren Übungsplan — in deiner App, mit deinem Branding.</p>
+          <p className="lead" style={{ marginTop: 12 }}>Dein Logo, deine Farben, deine Abläufe. Patienten buchen, laden ihr Rezept hoch und bekommen ihren Übungsplan — in deiner App, mit deinem Branding. Die Website dazu sieht auf dem Desktop und auf dem Handy genauso aus wie dein Betrieb.</p>
           <p style={{ marginTop: 18 }}><Link href="/leistungen" className="btn">Leistungen ansehen</Link></p>
         </div>
-        <div className="phone" style={{ margin: "0 auto" }}>
-          <strong>Patientenportal</strong>
-          <p style={{ color: "#5b6472", fontSize: 14, marginTop: 4 }}>Dein Übungsplan · Woche 2 von 6</p>
-          <div className="row"><span>Schulter · 3 × 12</span><b style={{ color: "#2563eb" }}>Erledigt ✓</b></div>
-          <div className="row"><span>Wandstütz · 3 × 10</span><b style={{ color: "#2563eb" }}>Erledigt ✓</b></div>
-          <div className="row"><span>Nächster Termin · Do, 10:30</span><b>Bestätigt</b></div>
+        <div className="showcase">
+          <div className="browser-mock">
+            <div className="browser-bar"><span className="browser-dot" /><span className="browser-dot" /><span className="browser-dot" /><span className="browser-url">deine-praxis.de</span></div>
+            <div className="browser-body">
+              <img src={HERO_IMAGES.PRAXIS} alt="Echte Website einer Praxis — Desktop-Ansicht, hell und modern" />
+              <div className="browser-hero"><strong>Dein Betrieb. Deine App. Dein Backend.</strong><span>Gebaut für Praxen, Immobilienbüros und Studios.</span><br /><span className="mini-cta">Mini-Audit buchen</span></div>
+            </div>
+          </div>
+          <div className="showcase-portal">
+            <strong>Patientenportal</strong>
+            <p>Dein Übungsplan · Woche 2 von 6</p>
+            <div className="row"><span>Schulter · 3 × 12</span><b>Erledigt ✓</b></div>
+            <div className="row"><span>Nächster Termin · Do, 10:30</span><b>Bestätigt</b></div>
+          </div>
+          <div className="showcase-phone">
+            <img src={HERO_IMAGES.APP} alt="Echte Praxis-App auf dem Handy — Termin buchen in unter 30 Sekunden" />
+            <div className="showcase-phone-body"><strong>Termin buchen</strong><span>Physiotherapie · Do, 10:30</span><br /><span className="mini-cta">Bestätigen</span></div>
+          </div>
+          <div className="showcase-caption"><span>Desktop · Website</span><span>Mobil · PWA, ohne App-Store</span><span>Dashboard · Kalender &amp; Nachrücker</span></div>
         </div>
       </div></div></section>
 
       <section id="bewertungen"><div className="container" style={{ maxWidth: 1100 }}>
-        <h2 style={{ fontSize: 32, textAlign: "center", letterSpacing: "-.02em", lineHeight: 1.08 }}>Was Kunden sagen.</h2>
+        <h2 style={{ fontSize: 28, textAlign: "center", letterSpacing: "-.03em", lineHeight: 1.15, fontWeight: 600 }}>Was Kunden sagen.</h2>
         <p className="lead" style={{ marginTop: 10, textAlign: "center" }}>Noch keine echten Google-Bewertungen — hier stehen Beispiele als Platzhalter, bis echte Bewertungen mit Quelle vorliegen. Keine erfundenen Sterne, kein erfundener Wert, keine erfundenen Namen.</p>
         <div className="reviews">
           {REVIEWS.map((r, i) => (
-            <div className="review" key={i}><p style={{ fontSize: 18, letterSpacing: 3, color: "#9aa3b2" }}>☆☆☆☆☆</p><p>{r.x}</p><p style={{ fontSize: 12.5, fontWeight: 700, color: "#0b1220", marginTop: 10 }}>{r.t}</p></div>
+            <div className="review" key={i}><p style={{ fontSize: 18, letterSpacing: 3, color: "#9aa3b2" }}>☆☆☆☆☆</p><p>{r.x}</p><p style={{ fontSize: 12.5, fontWeight: 600, color: "#0b1220", marginTop: 10 }}>{r.t}</p></div>
           ))}
         </div>
       </div></section>
 
       <section><div className="container">
-        <h2 style={{ fontSize: 32, letterSpacing: "-.02em", lineHeight: 1.08 }}>In drei Schritten<br />zum ruhigen Telefon.</h2>
-        <div className="steps" style={{ marginTop: 32 }}>
+        <h2 style={{ fontSize: 28, letterSpacing: "-.03em", lineHeight: 1.15, fontWeight: 600 }}>In drei Schritten<br />zum ruhigen Telefon.</h2>
+        <div className="steps" style={{ marginTop: 24 }}>
           <div className="step"><div className="step-video"><img src={HERO_IMAGES.PRAXIS} alt="Echte Praxis — Mini-Audit im Video" /><div className="step-play"><span>▶</span></div></div><b>01</b><h3>Kostenloser Mini-Audit</h3><p>Wir zeigen dir schwarz auf weiß, wie viele Anfragen du aktuell verlierst. Ohne Verkaufsdruck.</p></div>
           <div className="step"><div className="step-video"><img src={HERO_IMAGES.APP} alt="Echtes Gespräch — 15 Minuten im Video" /><div className="step-play"><span>▶</span></div></div><b>02</b><h3>15-Minuten-Gespräch</h3><p>Ergebnis besprechen, Festpreis klären, fertig. Kein Termin vor Ort nötig.</p></div>
           <div className="step"><div className="step-video"><img src={HERO_IMAGES.BACKEND} alt="Echter Pilot — live in 6 Wochen im Video" /><div className="step-play"><span>▶</span></div></div><b>03</b><h3>Pilot in 6 Wochen</h3><p>Setup, Website und Buchung live, dann App und Backend. Danach messen wir gemeinsam.</p></div>
         </div>
-        <p style={{ marginTop: 32 }}><Link href="/mini-audit" className="btn">Mini-Audit buchen</Link></p>
+        <p style={{ marginTop: 24 }}><Link href="/mini-audit" className="btn">Mini-Audit buchen</Link></p>
       </div></section>
 
       <section><div className="container">
-        <h2 style={{ fontSize: 32, textAlign: "center", letterSpacing: "-.02em", lineHeight: 1.08 }}>Fragen, die jede Praxis stellt.</h2>
-        <div style={{ marginTop: 28, maxWidth: 820, marginLeft: "auto", marginRight: "auto" }}>
+        <h2 style={{ fontSize: 28, textAlign: "center", letterSpacing: "-.03em", lineHeight: 1.15, fontWeight: 600 }}>Fragen, die jede Praxis stellt.</h2>
+        <div style={{ marginTop: 24, maxWidth: 820, marginLeft: "auto", marginRight: "auto" }}>
           <details className="faq" open style={{ background: "#f5f5f7" }}><summary>Ersetzt das meine Abrechnung oder mein Praxis-System?</summary><p>Nein. Abrechnung und System bleiben. Die App übernimmt nur Anfragen, Buchungen, Formulare, Erinnerungen und Recall.</p></details>
           <details className="faq" style={{ background: "#f5f5f7" }}><summary>Ist das Ganze DSGVO-konform?</summary><p>Ja. Hosting in Deutschland, AV-Vertrag, keine US-Tracker. Gesundheitsdaten werden nach Art. 9 DSGVO besonders geschützt.</p></details>
           <details className="faq" style={{ background: "#f5f5f7" }}><summary>Müssen meine Patienten eine App installieren?</summary><p>Nein. Das Portal ist eine PWA: Link öffnen, fertig — installierbar, aber ohne App-Store und ohne Konto-Zwang.</p></details>
