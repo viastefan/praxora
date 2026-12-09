@@ -1,7 +1,6 @@
 import Link from "next/link";
 export default function Preise() {
   return (<section><div className="container">
-    <p className="eyebrow">Preise &amp; Ablauf</p>
     <h1 style={{ fontSize: 48, marginTop: 10 }}>Preise mit Logik: Start, Betrieb, Wachstum.</h1>
     <p className="lead" style={{ marginTop: 16 }}>Einmalig einrichten, monatlich betreut — Festpreis pro Standort, keine Stundenabrechnung, keine Überraschungen.</p>
     <div className="grid3" style={{ marginTop: 44 }}>

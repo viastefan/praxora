@@ -4,6 +4,15 @@ import BookSection from "../components/BookSection";
 import StickyCta from "../components/StickyCta";
 import { HERO_IMAGES } from "../lib/heroImages";
 
+const REVIEWS = [
+  { t: "Beispiel · Platzhalter", x: "Platzhalter für eine echte Google-Bewertung — Text, Name und Sterne erst mit echten Bewertungen." },
+  { t: "Beispiel · Platzhalter", x: "Platzhalter für eine echte Google-Bewertung — Text, Name und Sterne erst mit echten Bewertungen." },
+  { t: "Beispiel · Platzhalter", x: "Platzhalter für eine echte Google-Bewertung — Text, Name und Sterne erst mit echten Bewertungen." },
+  { t: "Beispiel · Platzhalter", x: "Platzhalter für eine echte Google-Bewertung — Text, Name und Sterne erst mit echten Bewertungen." },
+  { t: "Beispiel · Platzhalter", x: "Platzhalter für eine echte Google-Bewertung — Text, Name und Sterne erst mit echten Bewertungen." },
+  { t: "Beispiel · Platzhalter", x: "Platzhalter für eine echte Google-Bewertung — Text, Name und Sterne erst mit echten Bewertungen." },
+];
+
 export default function Home() {
   return (
     <>
@@ -17,67 +26,64 @@ export default function Home() {
       </div></div>
 
       <section><div className="container">
-        <p className="statement">Keine Standard-Software. Wir entwickeln die <span>App und das Backend</span>, die genau zu deiner Branche passen — für Praxen, Immobilienbüros und Studios.</p>
+        <p className="statement">Keine Standard-Software.<br />Wir entwickeln die <span>App und das Backend</span>,<br />die genau zu deiner Branche passen.</p>
       </div></section>
 
       <BookSection />
 
-      <section id="branchen" style={{ background: "#f5f5f7" }}><div className="container">
-        <p className="eyebrow">Branchen</p>
-        <h2 style={{ fontSize: 40, marginTop: 10 }}>Gebaut für drei Branchen. Bis ins Detail.</h2>
-        <p className="lead" style={{ marginTop: 12 }}>Jede Branche bekommt die App und das Backend, die sie wirklich braucht.</p>
-        <div className="grid3" style={{ marginTop: 40 }}>
-          <div className="card"><img src={HERO_IMAGES.PRAXIS} alt="Praxis — Patientin bucht ihren Termin in der App" /><h3>Praxen</h3><p style={{ color: "#5b6472" }}>Physio, Zahnarzt, Hausarzt</p><p style={{ marginTop: 10 }}>Terminbuchung, Rezept-Upload und Anamnese — als eigene App mit Backend für Kalender und Warteliste.</p><p style={{ marginTop: 16 }}><Link href="/mini-audit" style={{ color: "#2563eb", fontWeight: 600 }}>Mini-Audit für Praxen starten →</Link></p></div>
-          <div className="card"><img src={HERO_IMAGES.APP} alt="Immobilienbüro — Besichtigung wird in der App gebucht" /><h3>Immobilienbüros</h3><p style={{ color: "#5b6472" }}>Makler &amp; Verwaltungen</p><p style={{ marginTop: 10 }}>Besichtigungen, die Interessenten selbst buchen — jede Anfrage landet sortiert in deinem Backend.</p><p style={{ marginTop: 16 }}><Link href="/mini-audit" style={{ color: "#2563eb", fontWeight: 600 }}>Mini-Audit für Immobilienbüros starten →</Link></p></div>
-          <div className="card"><img src={HERO_IMAGES.BACKEND} alt="Massage-Studio — Kalender und Nachrücker im Dashboard" /><h3>Massage &amp; Wellness</h3><p style={{ color: "#5b6472" }}>Studios &amp; Therapeuten</p><p style={{ marginTop: 10 }}>Behandlungen und Gutscheine online buchen, Stammkunden automatisch erinnern — kein Termin bleibt leer.</p><p style={{ marginTop: 16 }}><Link href="/mini-audit" style={{ color: "#2563eb", fontWeight: 600 }}>Mini-Audit für Massage &amp; Wellness starten →</Link></p></div>
+      <section id="branchen"><div className="container">
+        <h2 style={{ fontSize: 32, letterSpacing: "-.02em", lineHeight: 1.08 }}>Gebaut für drei Branchen.<br />Bis ins Detail.</h2>
+        <p className="lead" style={{ marginTop: 10 }}>Jede Branche bekommt die App und das Backend, die sie wirklich braucht.</p>
+        <div className="grid3" style={{ marginTop: 32 }}>
+          <div className="branch"><img src={HERO_IMAGES.PRAXIS} alt="Praxis — Patientin bucht ihren Termin in der App" /><h3>Praxen</h3><div className="mini-tags"><span>Physio</span><span>Zahnarzt</span><span>Hausarzt</span></div><p>Terminbuchung, Rezept-Upload und Anamnese — als eigene App mit Backend für Kalender und Warteliste.</p><p style={{ marginTop: 12 }}><Link href="/mini-audit" style={{ color: "#2563eb", fontWeight: 650 }}>Mini-Audit für Praxen starten →</Link></p></div>
+          <div className="branch"><img src={HERO_IMAGES.APP} alt="Immobilienbüro — Besichtigung wird in der App gebucht" /><h3>Immobilienbüros</h3><div className="mini-tags"><span>Makler</span><span>Verwaltung</span><span>Besichtigung</span></div><p>Besichtigungen, die Interessenten selbst buchen — jede Anfrage landet sortiert in deinem Backend.</p><p style={{ marginTop: 12 }}><Link href="/mini-audit" style={{ color: "#2563eb", fontWeight: 650 }}>Mini-Audit für Immobilienbüros starten →</Link></p></div>
+          <div className="branch"><img src={HERO_IMAGES.BACKEND} alt="Massage-Studio — Kalender und Nachrücker im Dashboard" /><h3>Massage &amp; Wellness</h3><div className="mini-tags"><span>Studios</span><span>Therapeuten</span><span>Gutscheine</span></div><p>Behandlungen und Gutscheine online buchen, Stammkunden automatisch erinnern — kein Termin bleibt leer.</p><p style={{ marginTop: 12 }}><Link href="/mini-audit" style={{ color: "#2563eb", fontWeight: 650 }}>Mini-Audit für Massage &amp; Wellness starten →</Link></p></div>
         </div>
       </div></section>
 
-      <section className="app-dark"><div className="container" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "center" }}>
+      <section className="app-section"><div className="container"><div className="app-grid">
         <div>
-          <p className="eyebrow">Deine Kunden sind online. Dein System noch nicht.</p>
-          <h2 style={{ fontSize: 36, marginTop: 10 }}>Die App sieht aus wie dein Betrieb, nicht wie eine fremde Plattform.</h2>
-          <p className="lead" style={{ marginTop: 14 }}>Dein Logo, deine Farben, deine Abläufe. Patienten buchen, laden ihr Rezept hoch und bekommen ihren Übungsplan — in deiner App, mit deinem Branding.</p>
-          <p style={{ marginTop: 18 }}><Link href="/leistungen" className="btn light">Leistungen ansehen</Link></p>
+          <h2>Die App sieht aus wie dein Betrieb, nicht wie eine fremde Plattform.</h2>
+          <p className="lead" style={{ marginTop: 12 }}>Dein Logo, deine Farben, deine Abläufe. Patienten buchen, laden ihr Rezept hoch und bekommen ihren Übungsplan — in deiner App, mit deinem Branding.</p>
+          <p style={{ marginTop: 18 }}><Link href="/leistungen" className="btn">Leistungen ansehen</Link></p>
         </div>
-        <div className="phone">
+        <div className="phone" style={{ margin: "0 auto" }}>
           <strong>Patientenportal</strong>
           <p style={{ color: "#5b6472", fontSize: 14, marginTop: 4 }}>Dein Übungsplan · Woche 2 von 6</p>
           <div className="row"><span>Schulter · 3 × 12</span><b style={{ color: "#2563eb" }}>Erledigt ✓</b></div>
           <div className="row"><span>Wandstütz · 3 × 10</span><b style={{ color: "#2563eb" }}>Erledigt ✓</b></div>
           <div className="row"><span>Nächster Termin · Do, 10:30</span><b>Bestätigt</b></div>
         </div>
-      </div></section>
+      </div></div></section>
 
-      <section id="bewertungen"><div className="container">
-        <p className="eyebrow">Google Bewertungen</p>
-        <h2 style={{ fontSize: 36, marginTop: 10 }}>Was Kunden sagen.</h2>
-        <p className="lead" style={{ marginTop: 12 }}>Bewertungen — Beispiel / Platzhalter. Hier stehen noch keine echten Google-Bewertungen; echte Bewertungen mit Quelle folgen, sobald sie vorliegen. Keine erfundenen Sterne, kein erfundener Wert.</p>
-        <div className="grid3" style={{ marginTop: 36 }}>
-          <div className="card"><p style={{ fontSize: 20, letterSpacing: 3, color: "#9aa3b2" }}>☆☆☆☆☆</p><p style={{ marginTop: 12 }}>Platzhalter für eine echte Google-Bewertung — Text, Name und Sterne erst mit echten Bewertungen.</p></div>
-          <div className="card"><p style={{ fontSize: 20, letterSpacing: 3, color: "#9aa3b2" }}>☆☆☆☆☆</p><p style={{ marginTop: 12 }}>Platzhalter für eine echte Google-Bewertung — Text, Name und Sterne erst mit echten Bewertungen.</p></div>
-          <div className="card"><p style={{ fontSize: 20, letterSpacing: 3, color: "#9aa3b2" }}>☆☆☆☆☆</p><p style={{ marginTop: 12 }}>Platzhalter für eine echte Google-Bewertung — Text, Name und Sterne erst mit echten Bewertungen.</p></div>
+      <section id="bewertungen"><div className="container" style={{ maxWidth: 1100 }}>
+        <h2 style={{ fontSize: 32, textAlign: "center", letterSpacing: "-.02em", lineHeight: 1.08 }}>Was Kunden sagen.</h2>
+        <p className="lead" style={{ marginTop: 10, textAlign: "center" }}>Noch keine echten Google-Bewertungen — hier stehen Beispiele als Platzhalter, bis echte Bewertungen mit Quelle vorliegen. Keine erfundenen Sterne, kein erfundener Wert, keine erfundenen Namen.</p>
+        <div className="reviews">
+          {REVIEWS.map((r, i) => (
+            <div className="review" key={i}><p style={{ fontSize: 18, letterSpacing: 3, color: "#9aa3b2" }}>☆☆☆☆☆</p><p>{r.x}</p><p style={{ fontSize: 12.5, fontWeight: 700, color: "#0b1220", marginTop: 10 }}>{r.t}</p></div>
+          ))}
         </div>
-      </div></section>
-
-      <section style={{ background: "#f5f5f7" }}><div className="container">
-        <h2 style={{ fontSize: 36 }}>In drei Schritten zum ruhigen Telefon.</h2>
-        <div className="steps" style={{ marginTop: 36 }}>
-          <div className="step"><b>01</b><h3>Kostenloser Mini-Audit</h3><p>Wir zeigen dir schwarz auf weiß, wie viele Anfragen du aktuell verlierst. Ohne Verkaufsdruck.</p></div>
-          <div className="step"><b>02</b><h3>15-Minuten-Gespräch</h3><p>Ergebnis besprechen, Festpreis klären, fertig. Kein Termin vor Ort nötig.</p></div>
-          <div className="step"><b>03</b><h3>Pilot in 6 Wochen</h3><p>Setup, Website und Buchung live, dann App und Backend. Danach messen wir gemeinsam.</p></div>
-        </div>
-        <p style={{ marginTop: 36 }}><Link href="/mini-audit" className="btn">Mini-Audit buchen</Link></p>
       </div></section>
 
       <section><div className="container">
-        <h2 style={{ fontSize: 36 }}>Fragen, die jede Praxis stellt.</h2>
-        <div style={{ marginTop: 32, maxWidth: 820 }}>
-          <details className="faq" open><summary>Ersetzt das meine Abrechnung oder mein Praxis-System?</summary><p>Nein. Abrechnung und System bleiben. Die App übernimmt nur Anfragen, Buchungen, Formulare, Erinnerungen und Recall.</p></details>
-          <details className="faq"><summary>Ist das Ganze DSGVO-konform?</summary><p>Ja. Hosting in Deutschland, AV-Vertrag, keine US-Tracker. Gesundheitsdaten werden nach Art. 9 DSGVO besonders geschützt.</p></details>
-          <details className="faq"><summary>Müssen meine Patienten eine App installieren?</summary><p>Nein. Das Portal ist eine PWA: Link öffnen, fertig — installierbar, aber ohne App-Store und ohne Konto-Zwang.</p></details>
-          <details className="faq"><summary>Ist die Online-Buchung barrierefrei (BFSG)?</summary><p>Die Buchung wird barrierearm nach BFSG / WCAG 2.1 AA umgesetzt.</p></details>
-          <details className="faq"><summary>Was kostet der Pilot genau?</summary><p>Der Pilot ist kostenlos bzw. stark reduziert. Danach: Betrieb ab 149 € / Monat, Setup 1.490 € einmalig. Details auf der Preis-Seite.</p></details>
+        <h2 style={{ fontSize: 32, letterSpacing: "-.02em", lineHeight: 1.08 }}>In drei Schritten<br />zum ruhigen Telefon.</h2>
+        <div className="steps" style={{ marginTop: 32 }}>
+          <div className="step"><div className="step-video"><img src={HERO_IMAGES.PRAXIS} alt="Echte Praxis — Mini-Audit im Video" /><div className="step-play"><span>▶</span></div></div><b>01</b><h3>Kostenloser Mini-Audit</h3><p>Wir zeigen dir schwarz auf weiß, wie viele Anfragen du aktuell verlierst. Ohne Verkaufsdruck.</p></div>
+          <div className="step"><div className="step-video"><img src={HERO_IMAGES.APP} alt="Echtes Gespräch — 15 Minuten im Video" /><div className="step-play"><span>▶</span></div></div><b>02</b><h3>15-Minuten-Gespräch</h3><p>Ergebnis besprechen, Festpreis klären, fertig. Kein Termin vor Ort nötig.</p></div>
+          <div className="step"><div className="step-video"><img src={HERO_IMAGES.BACKEND} alt="Echter Pilot — live in 6 Wochen im Video" /><div className="step-play"><span>▶</span></div></div><b>03</b><h3>Pilot in 6 Wochen</h3><p>Setup, Website und Buchung live, dann App und Backend. Danach messen wir gemeinsam.</p></div>
+        </div>
+        <p style={{ marginTop: 32 }}><Link href="/mini-audit" className="btn">Mini-Audit buchen</Link></p>
+      </div></section>
+
+      <section><div className="container">
+        <h2 style={{ fontSize: 32, textAlign: "center", letterSpacing: "-.02em", lineHeight: 1.08 }}>Fragen, die jede Praxis stellt.</h2>
+        <div style={{ marginTop: 28, maxWidth: 820, marginLeft: "auto", marginRight: "auto" }}>
+          <details className="faq" open style={{ background: "#f5f5f7" }}><summary>Ersetzt das meine Abrechnung oder mein Praxis-System?</summary><p>Nein. Abrechnung und System bleiben. Die App übernimmt nur Anfragen, Buchungen, Formulare, Erinnerungen und Recall.</p></details>
+          <details className="faq" style={{ background: "#f5f5f7" }}><summary>Ist das Ganze DSGVO-konform?</summary><p>Ja. Hosting in Deutschland, AV-Vertrag, keine US-Tracker. Gesundheitsdaten werden nach Art. 9 DSGVO besonders geschützt.</p></details>
+          <details className="faq" style={{ background: "#f5f5f7" }}><summary>Müssen meine Patienten eine App installieren?</summary><p>Nein. Das Portal ist eine PWA: Link öffnen, fertig — installierbar, aber ohne App-Store und ohne Konto-Zwang.</p></details>
+          <details className="faq" style={{ background: "#f5f5f7" }}><summary>Ist die Online-Buchung barrierefrei (BFSG)?</summary><p>Die Buchung wird barrierearm nach BFSG / WCAG 2.1 AA umgesetzt.</p></details>
+          <details className="faq" style={{ background: "#f5f5f7" }}><summary>Was kostet der Pilot genau?</summary><p>Der Pilot ist kostenlos bzw. stark reduziert. Danach: Betrieb ab 149 € / Monat, Setup 1.490 € einmalig. Details auf der Preis-Seite.</p></details>
         </div>
       </div></section>
 

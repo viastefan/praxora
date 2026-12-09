@@ -151,7 +151,6 @@ export default function Hero() {
 
         <div className="container hero-inner">
           <div className="hero-copy">
-            <p className="hero-eyebrow" key={`e-${step}`}>{s.eyebrow}</p>
             <h1 key={`h-${step}`}>
               {s.h1a}
               <br />

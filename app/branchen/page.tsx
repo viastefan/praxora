@@ -6,7 +6,6 @@ const b = [
 ];
 export default function Branchen() {
   return (<section><div className="container">
-    <p className="eyebrow">Branchen</p>
     <h1 style={{ fontSize: 48, marginTop: 10 }}>Gebaut für drei Branchen.<br />Bis ins Detail.</h1>
     <p className="lead" style={{ marginTop: 16 }}>Jede Branche bekommt die App und das Backend, die sie wirklich braucht.</p>
     <div className="grid3" style={{ marginTop: 44 }}>{b.map((x) => (<div className="card" key={x.t}><h3>{x.t}</h3><p style={{ color: "#5b6472" }}>{x.s}</p><p style={{ marginTop: 10 }}>{x.d}</p><p style={{ marginTop: 16 }}><Link href="/mini-audit" style={{ color: "#2563eb", fontWeight: 600 }}>Mini-Audit starten →</Link></p></div>))}</div>

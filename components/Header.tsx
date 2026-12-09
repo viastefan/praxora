@@ -19,12 +19,21 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
+  // Header stays transparent over the whole hero and only turns white
+  // once the hero is scrolled past (statement section). On subpages
+  // without a hero it is white from the start, so it never disappears.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      if (pathname !== "/") { setScrolled(true); return; }
+      const hero = document.querySelector(".hero-wrap") as HTMLElement | null;
+      const switchAt = hero ? hero.offsetHeight - window.innerHeight - 40 : 600;
+      setScrolled(window.scrollY > Math.max(400, switchAt));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+  }, [pathname]);
 
   useEffect(() => {
     setAccount(loadAccount());

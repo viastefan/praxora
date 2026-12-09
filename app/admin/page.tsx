@@ -42,7 +42,6 @@ export default function Admin() {
 
   return (
     <section><div className="container">
-      <p className="eyebrow">Admin-Panel · Demo</p>
       <h1 style={{ fontSize: 44, marginTop: 10 }}>Posteingang.</h1>
       <p className="lead" style={{ marginTop: 12 }}>Alle Anfragen verwalten, einsehen und beantworten. Demo-Hinweis: In dieser statischen Version liegen Anfragen nur lokal in diesem Browser — kein Server, keine echten Kundendaten.</p>
 
