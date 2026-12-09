@@ -80,7 +80,7 @@ export default function Konto() {
   if (!account) {
     return (
       <section><div className="container" style={{ maxWidth: 640 }}>
-        <h1 style={{ fontSize: 44, marginTop: 10 }}>Konto erstellen.</h1>
+        <h1 style={{ fontSize: 36, lineHeight: 1.1, letterSpacing: "-.04em", fontWeight: 600 }}>Konto erstellen.</h1>
         <p className="lead" style={{ marginTop: 12 }}>Erstelle dein Konto — danach findest du dein Projekt hier aufgelistet und kannst es bearbeiten.</p>
         <form className="card" style={{ marginTop: 32 }} onSubmit={createAccount}>
           <div className="field"><label htmlFor="acc-name">Name</label><input id="acc-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Dein Name" required /></div>
@@ -95,7 +95,7 @@ export default function Konto() {
 
   return (
     <section><div className="container">
-      <h1 style={{ fontSize: 44, marginTop: 10 }}>Hallo, {account.name}.</h1>
+      <h1 style={{ fontSize: 36, lineHeight: 1.1, letterSpacing: "-.04em", fontWeight: 600 }}>Hallo, {account.name}.</h1>
       <p className="lead" style={{ marginTop: 12 }}>{account.email} · Konto seit {new Date(account.createdAt).toLocaleDateString("de-DE")}</p>
       <div className="card" style={{ marginTop: 24, display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
         <span className="avatar" style={{ width: 64, height: 64, fontSize: 22 }}>

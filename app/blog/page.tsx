@@ -1,3 +1,5 @@
+import { HERO_IMAGES } from "../../lib/heroImages";
+const IMGS = [HERO_IMAGES.PRAXIS, HERO_IMAGES.APP, HERO_IMAGES.BACKEND, HERO_IMAGES.PRAXIS];
 const posts = [
   { t: "Warum das Telefon in der Praxis so viel kostet", d: "Jeder verpasste Anruf ist eine verlorene Anfrage. Wie Online-Buchung, Erinnerungen und Nachrücker den Alltag ruhiger machen." },
   { t: "PWA statt App-Store: Warum Patienten keinen Download wollen", d: "Link öffnen, Termin wählen, fertig. Warum ein Portal im Browser für Praxen oft besser funktioniert als eine native App." },
@@ -6,7 +8,7 @@ const posts = [
 ];
 export default function Blog() {
   return (<section><div className="container">
-    <h1 style={{ fontSize: 48, marginTop: 10 }}>Aus der Praxis.<br />Für die Praxis.</h1>
-    <div className="grid3" style={{ marginTop: 44 }}>{posts.map((p) => (<article className="card" key={p.t}><span className="pill">Blog</span><h3>{p.t}</h3><p>{p.d}</p></article>))}</div>
+    <h1 style={{ fontSize: 36, lineHeight: 1.1, letterSpacing: "-.04em", fontWeight: 600 }}>Aus der Praxis.<br />Für die Praxis.</h1>
+    <div className="grid3" style={{ marginTop: 32 }}>{posts.map((p, i) => (<article className="card" key={p.t}><img src={IMGS[i % IMGS.length]} alt={p.t} /><h3>{p.t}</h3><p>{p.d}</p></article>))}</div>
   </div></section>);
 }

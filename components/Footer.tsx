@@ -13,7 +13,7 @@ export default function Footer() {
   return (
     <footer>
       <div className="container">
-        <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 40, paddingBottom: 40, borderBottom: "1px solid rgba(255,255,255,.12)" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 40, paddingBottom: 32, borderBottom: "1px solid rgba(255,255,255,.12)" }}>
           <div>
             <Link href="/" style={{ display: "flex", alignItems: "center", gap: 8, color: "#fff", margin: 0 }}>
               <img src="/logo.svg" alt="Praxio Logo" width={30} height={30} style={{ filter: "brightness(0) invert(1)" }} />
@@ -26,7 +26,7 @@ export default function Footer() {
             <h4 style={{ color: "#fff" }}>Newsletter — einmal im Monat, kurz &amp; ruhig.</h4>
             <p style={{ marginTop: 6 }}>Was Praxen wirklich bringt: Buchung, Erinnerungen, Nachrücken. Keine Werbung, jederzeit abmeldbar.</p>
             {done ? (
-              <p style={{ marginTop: 12, color: "#fff", fontWeight: 650 }}>Danke — du bist dabei. Bitte bestätige deine E-Mail, sobald sie ankommt.</p>
+              <p style={{ marginTop: 12, color: "#fff", fontWeight: 600 }}>Danke — du bist dabei. Bitte bestätige deine E-Mail, sobald sie ankommt.</p>
             ) : (
               <form onSubmit={subscribe} style={{ display: "flex", gap: 8, marginTop: 12 }}>
                 <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="deine@email.de" aria-label="E-Mail für den Newsletter" style={{ marginTop: 0, background: "rgba(255,255,255,.08)", border: "1px solid rgba(255,255,255,.25)", color: "#fff" }} />
@@ -35,7 +35,7 @@ export default function Footer() {
             )}
           </div>
         </div>
-        <div className="footgrid" style={{ marginTop: 40 }}>
+        <div className="footgrid" style={{ marginTop: 32 }}>
           <div>
             <h4>Leistungen</h4><Link href="/leistungen">Kunden-App</Link><Link href="/leistungen">Backend &amp; Kalender</Link><Link href="/leistungen">Terminbuchung</Link><Link href="/leistungen">Website &amp; SEO</Link>
           </div>
@@ -50,7 +50,7 @@ export default function Footer() {
             <p style={{ marginTop: 14 }}>Alle Beispiel-Websites sind als DEMO gekennzeichnete Entwürfe. Statistiken aus der Nachfrage-Analyse, Dezember 2026.</p>
           </div>
         </div>
-        <div style={{ borderTop: "1px solid rgba(255,255,255,.12)", marginTop: 40, paddingTop: 22 }}>
+        <div style={{ borderTop: "1px solid rgba(255,255,255,.12)", marginTop: 32, paddingTop: 22 }}>
           <strong style={{ color: "#fff" }}>Fragen zu einem Projekt?</strong>
           <p style={{ marginTop: 8, lineHeight: 1.45 }}>Anfragen laufen über das Mini-Audit-Formular und werden innerhalb von 1 Werktag beantwortet. Persönlicher Kontakt: hallo@praxio-dach.de — bitte prüfe vor der Veröffentlichung, ob diese Adresse frei ist. Wir bauen keine Standard-Software, sondern die App und das Backend, die genau zu deiner Branche passen: Buchung ohne Anruf, Rezept-Upload, Anamnese, Erinnerungen, Recall und Nachrücker. Hosting in Deutschland, DSGVO-konform, ohne US-Tracker.</p>
           <p style={{ marginTop: 12 }}>© 2026 Praxio. Alle Rechte vorbehalten.</p>
