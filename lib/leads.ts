@@ -5,7 +5,7 @@
 // admin panel; until then the site generates the individual reply e-mail as
 // a preview and stores it with the lead. No keys are ever hardcoded here.
 
-export type Branch = "Praxis" | "Immobilienbüro" | "Massage & Wellness";
+export type Branch = "Praxis" | "Immobilienbüro" | "Massage & Wellness" | "Gebäudereinigung";
 
 export interface Lead {
   id: string;
@@ -165,6 +165,12 @@ export const PROBLEM_SUGGESTIONS: Record<string, string[]> = {
     "Buchungen nur per Telefon",
     "Gutscheine nur vor Ort",
     "Stammkunden werden nicht erinnert",
+  ],
+  "Gebäudereinigung": [
+    "Anfragen nur per Telefon und E-Mail",
+    "Einsatzplanung auf Papier oder in Excel",
+    "Keine Übersicht über Objekte und Teams",
+    "Rückmeldungen der Kunden gehen unter",
   ],
 };
 
