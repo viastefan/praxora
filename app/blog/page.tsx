@@ -8,7 +8,7 @@ const posts = [
 ];
 export default function Blog() {
   return (<section><div className="container">
-    <h1 style={{ fontSize: 36, lineHeight: 1.1, letterSpacing: "-.04em", fontWeight: 600 }}>Aus der Praxis.<br />Für die Praxis.</h1>
+    <h1 className="h1">Aus der Praxis.<br />Für die Praxis.</h1>
     <div className="grid3" style={{ marginTop: 32 }}>{posts.map((p, i) => (<article className="card" key={p.t}><img src={IMGS[i % IMGS.length]} alt={p.t} /><h3>{p.t}</h3><p>{p.d}</p></article>))}</div>
   </div></section>);
 }

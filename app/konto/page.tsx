@@ -80,7 +80,7 @@ export default function Konto() {
   if (!account) {
     return (
       <section><div className="container" style={{ maxWidth: 640 }}>
-        <h1 style={{ fontSize: 36, lineHeight: 1.1, letterSpacing: "-.04em", fontWeight: 600 }}>Konto erstellen.</h1>
+        <h1 className="h1">Konto erstellen.</h1>
         <p className="lead" style={{ marginTop: 12 }}>Erstelle dein Konto — danach findest du dein Projekt hier aufgelistet und kannst es bearbeiten.</p>
         <form className="card" style={{ marginTop: 32 }} onSubmit={createAccount}>
           <div className="field"><label htmlFor="acc-name">Name</label><input id="acc-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Dein Name" required /></div>
@@ -88,14 +88,14 @@ export default function Konto() {
           <button className="btn" type="submit">Konto erstellen</button>
           <p style={{ fontSize: 13, color: "#5b6472", marginTop: 12 }}>Demo-Hinweis: In dieser statischen Version wird das Konto nur lokal in deinem Browser angelegt — kein Server, kein Passwort im Netz.</p>
         </form>
-        <p style={{ marginTop: 20 }}><Link href="/mini-audit" style={{ color: "#2563eb", fontWeight: 600 }}>Noch keine Anfrage gestellt? Mini-Audit starten →</Link></p>
+        <p style={{ marginTop: 20 }}><Link href="/mini-audit" className="text-link">Noch keine Anfrage gestellt? Mini-Audit starten →</Link></p>
       </div></section>
     );
   }
 
   return (
     <section><div className="container">
-      <h1 style={{ fontSize: 36, lineHeight: 1.1, letterSpacing: "-.04em", fontWeight: 600 }}>Hallo, {account.name}.</h1>
+      <h1 className="h1">Hallo, {account.name}.</h1>
       <p className="lead" style={{ marginTop: 12 }}>{account.email} · Konto seit {new Date(account.createdAt).toLocaleDateString("de-DE")}</p>
       <div className="card" style={{ marginTop: 24, display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
         <span className="avatar" style={{ width: 64, height: 64, fontSize: 22 }}>
@@ -115,7 +115,7 @@ export default function Konto() {
       </div>
       <p style={{ marginTop: 16 }}><button className="btn ghost" type="button" onClick={() => { clearAccount(); setAccount(null); }}>Abmelden</button></p>
 
-      <h2 style={{ fontSize: 28, marginTop: 48 }}>Deine Projekte</h2>
+      <h2 className="h2" style={{ marginTop: 48 }}>Deine Projekte</h2>
       {projects.length === 0 && (
         <div className="card" style={{ marginTop: 20 }}>
           <h3>Noch kein Projekt hier.</h3>

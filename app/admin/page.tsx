@@ -42,7 +42,7 @@ export default function Admin() {
 
   return (
     <section><div className="container">
-      <h1 style={{ fontSize: 36, lineHeight: 1.1, letterSpacing: "-.04em", fontWeight: 600 }}>Posteingang.</h1>
+      <h1 className="h1">Posteingang.</h1>
       <p className="lead" style={{ marginTop: 12 }}>Alle Anfragen verwalten, einsehen und beantworten. Demo-Hinweis: In dieser statischen Version liegen Anfragen nur lokal in diesem Browser — kein Server, keine echten Kundendaten.</p>
 
       <div className="card" style={{ marginTop: 32 }}>
@@ -62,7 +62,7 @@ export default function Admin() {
       </div>
 
       <div style={{ marginTop: 24 }}>
-        <h2 style={{ fontSize: 28 }}>{leads.length} {leads.length === 1 ? "Anfrage" : "Anfragen"}</h2>
+        <h2 className="h2">{leads.length} {leads.length === 1 ? "Anfrage" : "Anfragen"}</h2>
         {leads.length === 0 && (
           <p style={{ marginTop: 12, color: "#5b6472" }}>Noch keine Anfragen. Schick dir selbst eine Testanfrage über das Mini-Audit-Formular — sie erscheint dann hier.</p>
         )}

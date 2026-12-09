@@ -5,12 +5,12 @@ import StickyCta from "../components/StickyCta";
 import { HERO_IMAGES } from "../lib/heroImages";
 
 const REVIEWS = [
-  { t: "Beispiel · Platzhalter", x: "Platzhalter für eine echte Google-Bewertung — Text, Name und Sterne erst mit echten Bewertungen." },
-  { t: "Beispiel · Platzhalter", x: "Platzhalter für eine echte Google-Bewertung — Text, Name und Sterne erst mit echten Bewertungen." },
-  { t: "Beispiel · Platzhalter", x: "Platzhalter für eine echte Google-Bewertung — Text, Name und Sterne erst mit echten Bewertungen." },
-  { t: "Beispiel · Platzhalter", x: "Platzhalter für eine echte Google-Bewertung — Text, Name und Sterne erst mit echten Bewertungen." },
-  { t: "Beispiel · Platzhalter", x: "Platzhalter für eine echte Google-Bewertung — Text, Name und Sterne erst mit echten Bewertungen." },
-  { t: "Beispiel · Platzhalter", x: "Platzhalter für eine echte Google-Bewertung — Text, Name und Sterne erst mit echten Bewertungen." },
+  { t: "Online-Buchung", x: "Platzhalter: Hier steht später eine echte Google-Bewertung zur Online-Buchung — Text, Name und Sterne erst mit echten Bewertungen." },
+  { t: "Erinnerungen", x: "Platzhalter: Hier steht später eine echte Google-Bewertung zu den Erinnerungen — Text, Name und Sterne erst mit echten Bewertungen." },
+  { t: "Nachrücken", x: "Platzhalter: Hier steht später eine echte Google-Bewertung zum Nachrücken bei Absagen — Text, Name und Sterne erst mit echten Bewertungen." },
+  { t: "Rezept & Anamnese", x: "Platzhalter: Hier steht später eine echte Google-Bewertung zu Rezept-Upload und Anamnese — Text, Name und Sterne erst mit echten Bewertungen." },
+  { t: "Dashboard", x: "Platzhalter: Hier steht später eine echte Google-Bewertung zum Dashboard mit Kalender — Text, Name und Sterne erst mit echten Bewertungen." },
+  { t: "Betreuung", x: "Platzhalter: Hier steht später eine echte Google-Bewertung zur Betreuung und zum Pilot — Text, Name und Sterne erst mit echten Bewertungen." },
 ];
 
 export default function Home() {
@@ -32,12 +32,12 @@ export default function Home() {
       <BookSection />
 
       <section id="branchen"><div className="container">
-        <h2 style={{ fontSize: 28, letterSpacing: "-.03em", lineHeight: 1.15, fontWeight: 600 }}>Gebaut für drei Branchen.<br />Bis ins Detail.</h2>
+        <h2 className="h2">Gebaut für drei Branchen.<br />Bis ins Detail.</h2>
         <p className="lead" style={{ marginTop: 10 }}>Jede Branche bekommt die App und das Backend, die sie wirklich braucht.</p>
         <div className="grid3" style={{ marginTop: 24 }}>
-          <div className="branch"><img src={HERO_IMAGES.PRAXIS} alt="Praxis — Patientin bucht ihren Termin in der App" /><h3>Praxen</h3><div className="mini-tags"><span>Physio</span><span>Zahnarzt</span><span>Hausarzt</span></div><p>Terminbuchung, Rezept-Upload und Anamnese — als eigene App mit Backend für Kalender und Warteliste.</p><p style={{ marginTop: 8 }}><Link href="/mini-audit" style={{ color: "#2563eb", fontWeight: 500 }}>Mini-Audit für Praxen starten →</Link></p></div>
-          <div className="branch"><img src={HERO_IMAGES.APP} alt="Immobilienbüro — Besichtigung wird in der App gebucht" /><h3>Immobilienbüros</h3><div className="mini-tags"><span>Makler</span><span>Verwaltung</span><span>Besichtigung</span></div><p>Besichtigungen, die Interessenten selbst buchen — jede Anfrage landet sortiert in deinem Backend.</p><p style={{ marginTop: 8 }}><Link href="/mini-audit" style={{ color: "#2563eb", fontWeight: 500 }}>Mini-Audit für Immobilienbüros starten →</Link></p></div>
-          <div className="branch"><img src={HERO_IMAGES.BACKEND} alt="Massage-Studio — Kalender und Nachrücker im Dashboard" /><h3>Massage &amp; Wellness</h3><div className="mini-tags"><span>Studios</span><span>Therapeuten</span><span>Gutscheine</span></div><p>Behandlungen und Gutscheine online buchen, Stammkunden automatisch erinnern — kein Termin bleibt leer.</p><p style={{ marginTop: 8 }}><Link href="/mini-audit" style={{ color: "#2563eb", fontWeight: 500 }}>Mini-Audit für Massage &amp; Wellness starten →</Link></p></div>
+          <div className="branch"><img src={HERO_IMAGES.PRAXIS} alt="Praxis — Patientin bucht ihren Termin in der App" /><h3>Praxen</h3><div className="mini-tags"><span>Physio</span><span>Zahnarzt</span><span>Hausarzt</span></div><p>Terminbuchung, Rezept-Upload und Anamnese — als eigene App mit Backend für Kalender und Warteliste.</p><p style={{ marginTop: 8 }}><Link href="/mini-audit" className="text-link">Mini-Audit für Praxen starten →</Link></p></div>
+          <div className="branch"><img src={HERO_IMAGES.APP} alt="Immobilienbüro — Besichtigung wird in der App gebucht" /><h3>Immobilienbüros</h3><div className="mini-tags"><span>Makler</span><span>Verwaltung</span><span>Besichtigung</span></div><p>Besichtigungen, die Interessenten selbst buchen — jede Anfrage landet sortiert in deinem Backend.</p><p style={{ marginTop: 8 }}><Link href="/mini-audit" className="text-link">Mini-Audit für Immobilienbüros starten →</Link></p></div>
+          <div className="branch"><img src={HERO_IMAGES.BACKEND} alt="Massage-Studio — Kalender und Nachrücker im Dashboard" /><h3>Massage &amp; Wellness</h3><div className="mini-tags"><span>Studios</span><span>Therapeuten</span><span>Gutscheine</span></div><p>Behandlungen und Gutscheine online buchen, Stammkunden automatisch erinnern — kein Termin bleibt leer.</p><p style={{ marginTop: 8 }}><Link href="/mini-audit" className="text-link">Mini-Audit für Massage &amp; Wellness starten →</Link></p></div>
         </div>
       </div></section>
 
@@ -70,17 +70,17 @@ export default function Home() {
       </div></div></section>
 
       <section id="bewertungen"><div className="container" style={{ maxWidth: 1100 }}>
-        <h2 style={{ fontSize: 28, textAlign: "center", letterSpacing: "-.03em", lineHeight: 1.15, fontWeight: 600 }}>Was Kunden sagen.</h2>
+        <h2 className="h2 center">Was Kunden sagen.</h2>
         <p className="lead" style={{ marginTop: 10, textAlign: "center" }}>Noch keine echten Google-Bewertungen — hier stehen Beispiele als Platzhalter, bis echte Bewertungen mit Quelle vorliegen. Keine erfundenen Sterne, kein erfundener Wert, keine erfundenen Namen.</p>
         <div className="reviews">
           {REVIEWS.map((r, i) => (
-            <div className="review" key={i}><p style={{ fontSize: 18, letterSpacing: 3, color: "#9aa3b2" }}>☆☆☆☆☆</p><p>{r.x}</p><p style={{ fontSize: 12.5, fontWeight: 600, color: "#0b1220", marginTop: 10 }}>{r.t}</p></div>
+            <div className="review" key={i}><p style={{ fontSize: 18, letterSpacing: 3, color: "#9aa3b2" }}>☆☆☆☆☆</p><p>{r.x}</p><p style={{ fontSize: 12.5, fontWeight: 600, color: "#0b1220", marginTop: 10 }}>{r.t} · Beispiel · Platzhalter</p></div>
           ))}
         </div>
       </div></section>
 
       <section><div className="container">
-        <h2 style={{ fontSize: 28, letterSpacing: "-.03em", lineHeight: 1.15, fontWeight: 600 }}>In drei Schritten<br />zum ruhigen Telefon.</h2>
+        <h2 className="h2">In drei Schritten<br />zum ruhigen Telefon.</h2>
         <div className="steps" style={{ marginTop: 24 }}>
           <div className="step"><div className="step-video"><img src={HERO_IMAGES.PRAXIS} alt="Echte Praxis — Mini-Audit im Video" /><div className="step-play"><span>▶</span></div></div><b>01</b><h3>Kostenloser Mini-Audit</h3><p>Wir zeigen dir schwarz auf weiß, wie viele Anfragen du aktuell verlierst. Ohne Verkaufsdruck.</p></div>
           <div className="step"><div className="step-video"><img src={HERO_IMAGES.APP} alt="Echtes Gespräch — 15 Minuten im Video" /><div className="step-play"><span>▶</span></div></div><b>02</b><h3>15-Minuten-Gespräch</h3><p>Ergebnis besprechen, Festpreis klären, fertig. Kein Termin vor Ort nötig.</p></div>
@@ -90,7 +90,7 @@ export default function Home() {
       </div></section>
 
       <section><div className="container">
-        <h2 style={{ fontSize: 28, textAlign: "center", letterSpacing: "-.03em", lineHeight: 1.15, fontWeight: 600 }}>Fragen, die jede Praxis stellt.</h2>
+        <h2 className="h2 center">Fragen, die jede Praxis stellt.</h2>
         <div style={{ marginTop: 24, maxWidth: 820, marginLeft: "auto", marginRight: "auto" }}>
           <details className="faq" open style={{ background: "#f5f5f7" }}><summary>Ersetzt das meine Abrechnung oder mein Praxis-System?</summary><p>Nein. Abrechnung und System bleiben. Die App übernimmt nur Anfragen, Buchungen, Formulare, Erinnerungen und Recall.</p></details>
           <details className="faq" style={{ background: "#f5f5f7" }}><summary>Ist das Ganze DSGVO-konform?</summary><p>Ja. Hosting in Deutschland, AV-Vertrag, keine US-Tracker. Gesundheitsdaten werden nach Art. 9 DSGVO besonders geschützt.</p></details>

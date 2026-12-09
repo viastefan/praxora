@@ -1,7 +1,7 @@
 import Link from "next/link";
 export default function Preise() {
   return (<section><div className="container">
-    <h1 style={{ fontSize: 36, lineHeight: 1.1, letterSpacing: "-.04em", fontWeight: 600 }}>Preise mit Logik: Start, Betrieb, Wachstum.</h1>
+    <h1 className="h1">Preise mit Logik: Start, Betrieb, Wachstum.</h1>
     <p className="lead" style={{ marginTop: 10 }}>Einmalig einrichten, monatlich betreut — Festpreis pro Standort, keine Stundenabrechnung, keine Überraschungen.</p>
     <div className="grid3" style={{ marginTop: 32 }}>
       <div className="price dark"><span className="pill">Pilot</span><p style={{ marginTop: 18 }}>Setup einmalig: <b>0 €</b></p><p className="amount" style={{ marginTop: 8 }}>0 €</p><p style={{ opacity: .8 }}>während der Pilotphase</p><ul><li>Website + Buchung live</li><li>App &amp; Backend im echten Betrieb testen</li><li>Feedback-Runde inklusive</li></ul></div>
