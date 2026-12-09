@@ -7,7 +7,7 @@ import CookieBanner from "../components/CookieBanner";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["400", "500", "600", "700"] });
 export const metadata: Metadata = {
   title: "Praxio — Dein Betrieb. Deine App. Dein Backend.",
-  description: "Praxio baut individuelle Apps, Backends und Terminbuchung für Praxen, Immobilienbüros und Massage- & Wellness-Studios in Deutschland, Österreich und der Schweiz.",
+  description: "Praxio baut individuelle Apps, Backends und Terminbuchung für Praxen, Immobilienbüros, Massage- & Wellness-Studios und Gebäudereinigung in Deutschland, Österreich und der Schweiz.",
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

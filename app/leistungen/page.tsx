@@ -36,7 +36,7 @@ export default function Leistungen() {
             <div className="browser-bar"><span className="browser-dot" /><span className="browser-dot" /><span className="browser-dot" /><span className="browser-url">deine-praxis.de</span></div>
             <div className="browser-body">
               <img src={HERO_IMAGES.APP} alt="Echte Website eines Betriebs — Desktop-Ansicht, hell und modern" />
-              <div className="browser-hero"><strong>Dein Betrieb. Deine App. Dein Backend.</strong><span>Gebaut für Praxen, Immobilienbüros und Studios.</span><br /><span className="mini-cta">Mini-Audit buchen</span></div>
+              <div className="browser-hero"><strong>Dein Betrieb. Deine App. Dein Backend.</strong><span>Gebaut für Praxen, Immobilienbüros, Studios und Gebäudereinigung.</span><br /><span className="mini-cta">Mini-Audit buchen</span></div>
             </div>
           </div>
           <div className="showcase-portal">
