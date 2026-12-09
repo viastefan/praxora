@@ -70,12 +70,22 @@ export default function Header() {
                 aria-expanded={menuOpen}
                 onClick={() => setMenuOpen((o) => !o)}
               >
-                {initials || "P"}
+                {account.avatarUrl ? (
+                  <img src={account.avatarUrl} alt="" />
+                ) : (
+                  initials || "P"
+                )}
               </button>
               {menuOpen && (
                 <div className="profile-pop">
                   <div className="profile-pop-head">
-                    <span className="avatar small">{initials || "P"}</span>
+                    <span className="avatar small">
+                      {account.avatarUrl ? (
+                        <img src={account.avatarUrl} alt="" />
+                      ) : (
+                        initials || "P"
+                      )}
+                    </span>
                     <div><strong>{account.name}</strong><span>{account.email}</span></div>
                   </div>
                   <Link href="/konto" onClick={() => setMenuOpen(false)}>Profil</Link>

@@ -36,6 +36,37 @@ export default function Konto() {
     setAccount(acc);
   }
 
+  function onPhotoPicked(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file || !account) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        // Auf max. 256 px verkleinern, damit die Data-URL klein bleibt.
+        const size = 256;
+        const scale = Math.min(1, size / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext("2d")?.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const next: Account = { ...account, avatarUrl: canvas.toDataURL("image/jpeg", 0.85) };
+        saveAccount(next);
+        setAccount(next);
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+    e.target.value = "";
+  }
+
+  function removePhoto() {
+    if (!account) return;
+    const next: Account = { ...account, avatarUrl: undefined };
+    saveAccount(next);
+    setAccount(next);
+  }
+
   function updateProject(p: Project) {
     const next = loadProjects().map((x) =>
       x.id === p.id
@@ -68,6 +99,22 @@ export default function Konto() {
       <p className="eyebrow">Kundenkonto</p>
       <h1 style={{ fontSize: 44, marginTop: 10 }}>Hallo, {account.name}.</h1>
       <p className="lead" style={{ marginTop: 12 }}>{account.email} · Konto seit {new Date(account.createdAt).toLocaleDateString("de-DE")}</p>
+      <div className="card" style={{ marginTop: 24, display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
+        <span className="avatar" style={{ width: 64, height: 64, fontSize: 22 }}>
+          {account.avatarUrl ? <img src={account.avatarUrl} alt="Profilfoto" /> : account.name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()}
+        </span>
+        <div>
+          <h3 style={{ margin: 0 }}>Profilfoto</h3>
+          <p style={{ margin: "6px 0 12px", fontSize: 14, color: "#5b6472" }}>Das Foto erscheint oben im Header als rundes Profilbild.</p>
+          <label className="btn ghost" style={{ cursor: "pointer" }}>
+            Foto hochladen
+            <input type="file" accept="image/*" onChange={onPhotoPicked} style={{ display: "none" }} />
+          </label>
+          {account.avatarUrl && (
+            <button className="btn ghost" type="button" onClick={removePhoto} style={{ marginLeft: 8 }}>Foto entfernen</button>
+          )}
+        </div>
+      </div>
       <p style={{ marginTop: 16 }}><button className="btn ghost" type="button" onClick={() => { clearAccount(); setAccount(null); }}>Abmelden</button></p>
 
       <h2 style={{ fontSize: 28, marginTop: 48 }}>Deine Projekte</h2>

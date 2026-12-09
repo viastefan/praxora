@@ -38,6 +38,8 @@ export interface Account {
   name: string;
   email: string;
   createdAt: string;
+  // Profilfoto als Data-URL (klein, max. 256 px), nur lokal im Browser gespeichert.
+  avatarUrl?: string;
 }
 
 export const ADMIN_EMAILS = [
