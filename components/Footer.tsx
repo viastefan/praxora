@@ -13,7 +13,7 @@ export default function Footer() {
   return (
     <footer>
       <div className="container">
-        <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 40, paddingBottom: 32, borderBottom: "1px solid rgba(255,255,255,.12)" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 40, paddingBottom: 28, borderBottom: "1px solid rgba(255,255,255,.12)" }}>
           <div>
             <Link href="/" style={{ display: "flex", alignItems: "center", gap: 8, color: "#fff", margin: 0 }}>
               <img src="/logo.svg" alt="Praxio Logo" width={30} height={30} style={{ filter: "brightness(0) invert(1)" }} />
@@ -35,7 +35,7 @@ export default function Footer() {
             )}
           </div>
         </div>
-        <div className="footgrid" style={{ marginTop: 32 }}>
+        <div className="footgrid" style={{ marginTop: 28 }}>
           <div>
             <h4>Leistungen</h4><Link href="/leistungen">Kunden-App</Link><Link href="/leistungen">Backend &amp; Kalender</Link><Link href="/leistungen">Terminbuchung</Link><Link href="/leistungen">Website &amp; SEO</Link>
           </div>

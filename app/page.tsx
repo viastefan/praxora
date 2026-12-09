@@ -34,7 +34,7 @@ export default function Home() {
       <section id="branchen"><div className="container">
         <h2 className="h2">Gebaut für drei Branchen.<br />Bis ins Detail.</h2>
         <p className="lead" style={{ marginTop: 10 }}>Jede Branche bekommt die App und das Backend, die sie wirklich braucht.</p>
-        <div className="grid3" style={{ marginTop: 24 }}>
+        <div className="grid3" style={{ marginTop: 20 }}>
           <div className="branch"><img src={HERO_IMAGES.PRAXIS} alt="Praxis — Patientin bucht ihren Termin in der App" /><h3>Praxen</h3><div className="mini-tags"><span>Physio</span><span>Zahnarzt</span><span>Hausarzt</span></div><p>Terminbuchung, Rezept-Upload und Anamnese — als eigene App mit Backend für Kalender und Warteliste.</p><p style={{ marginTop: 8 }}><Link href="/mini-audit" className="text-link">Mini-Audit für Praxen starten →</Link></p></div>
           <div className="branch"><img src={HERO_IMAGES.APP} alt="Immobilienbüro — Besichtigung wird in der App gebucht" /><h3>Immobilienbüros</h3><div className="mini-tags"><span>Makler</span><span>Verwaltung</span><span>Besichtigung</span></div><p>Besichtigungen, die Interessenten selbst buchen — jede Anfrage landet sortiert in deinem Backend.</p><p style={{ marginTop: 8 }}><Link href="/mini-audit" className="text-link">Mini-Audit für Immobilienbüros starten →</Link></p></div>
           <div className="branch"><img src={HERO_IMAGES.BACKEND} alt="Massage-Studio — Kalender und Nachrücker im Dashboard" /><h3>Massage &amp; Wellness</h3><div className="mini-tags"><span>Studios</span><span>Therapeuten</span><span>Gutscheine</span></div><p>Behandlungen und Gutscheine online buchen, Stammkunden automatisch erinnern — kein Termin bleibt leer.</p><p style={{ marginTop: 8 }}><Link href="/mini-audit" className="text-link">Mini-Audit für Massage &amp; Wellness starten →</Link></p></div>
@@ -81,7 +81,7 @@ export default function Home() {
 
       <section><div className="container">
         <h2 className="h2">In drei Schritten<br />zum ruhigen Telefon.</h2>
-        <div className="steps" style={{ marginTop: 24 }}>
+        <div className="steps" style={{ marginTop: 20 }}>
           <div className="step"><div className="step-video"><img src={HERO_IMAGES.PRAXIS} alt="Echte Praxis — Mini-Audit im Video" /><div className="step-play"><span>▶</span></div></div><b>01</b><h3>Kostenloser Mini-Audit</h3><p>Wir zeigen dir schwarz auf weiß, wie viele Anfragen du aktuell verlierst. Ohne Verkaufsdruck.</p></div>
           <div className="step"><div className="step-video"><img src={HERO_IMAGES.APP} alt="Echtes Gespräch — 15 Minuten im Video" /><div className="step-play"><span>▶</span></div></div><b>02</b><h3>15-Minuten-Gespräch</h3><p>Ergebnis besprechen, Festpreis klären, fertig. Kein Termin vor Ort nötig.</p></div>
           <div className="step"><div className="step-video"><img src={HERO_IMAGES.BACKEND} alt="Echter Pilot — live in 6 Wochen im Video" /><div className="step-play"><span>▶</span></div></div><b>03</b><h3>Pilot in 6 Wochen</h3><p>Setup, Website und Buchung live, dann App und Backend. Danach messen wir gemeinsam.</p></div>
@@ -91,7 +91,7 @@ export default function Home() {
 
       <section><div className="container">
         <h2 className="h2 center">Fragen, die jede Praxis stellt.</h2>
-        <div style={{ marginTop: 24, maxWidth: 820, marginLeft: "auto", marginRight: "auto" }}>
+        <div style={{ marginTop: 20, maxWidth: 820, marginLeft: "auto", marginRight: "auto" }}>
           <details className="faq" open style={{ background: "#f5f5f7" }}><summary>Ersetzt das meine Abrechnung oder mein Praxis-System?</summary><p>Nein. Abrechnung und System bleiben. Die App übernimmt nur Anfragen, Buchungen, Formulare, Erinnerungen und Recall.</p></details>
           <details className="faq" style={{ background: "#f5f5f7" }}><summary>Ist das Ganze DSGVO-konform?</summary><p>Ja. Hosting in Deutschland, AV-Vertrag, keine US-Tracker. Gesundheitsdaten werden nach Art. 9 DSGVO besonders geschützt.</p></details>
           <details className="faq" style={{ background: "#f5f5f7" }}><summary>Müssen meine Patienten eine App installieren?</summary><p>Nein. Das Portal ist eine PWA: Link öffnen, fertig — installierbar, aber ohne App-Store und ohne Konto-Zwang.</p></details>

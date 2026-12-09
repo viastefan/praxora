@@ -9,7 +9,7 @@ export default function Branchen() {
   return (<section><div className="container">
     <h1 className="h1">Gebaut für drei Branchen.<br />Bis ins Detail.</h1>
     <p className="lead" style={{ marginTop: 10 }}>Jede Branche bekommt die App und das Backend, die sie wirklich braucht.</p>
-    <div className="grid3" style={{ marginTop: 32 }}>{b.map((x) => (<div className="card" key={x.t}><img src={x.img} alt={x.t} /><h3>{x.t}</h3><p style={{ color: "#5b6472" }}>{x.s}</p><p style={{ marginTop: 6 }}>{x.d}</p><p style={{ marginTop: 12 }}><Link href="/mini-audit" className="text-link">Mini-Audit starten →</Link></p></div>))}</div>
+    <div className="grid3" style={{ marginTop: 24 }}>{b.map((x) => (<div className="branch" key={x.t}><img src={x.img} alt={x.t} /><h3>{x.t}</h3><p style={{ color: "#5b6472" }}>{x.s}</p><p style={{ marginTop: 6 }}>{x.d}</p><p style={{ marginTop: 12 }}><Link href="/mini-audit" className="text-link">Mini-Audit starten →</Link></p></div>))}</div>
     <p style={{ marginTop: 24, color: "#71717a", fontSize: 13 }}>Alle gezeigten Praxis-Beispiele sind DEMO-Entwürfe.</p>
   </div></section>);
 }
