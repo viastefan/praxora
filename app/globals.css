@@ -1,8 +1,8 @@
-/* Inter — gleiche Schrift wie im Space, von Next.js selbst gehostet (Build-Zeit-Download, kein Laufzeit-Request an Google) */
+/* Geist — von Next.js selbst gehostet (Build-Zeit-Download, kein Laufzeit-Request an Google) */
 :root{--navy:#050a1f;--navy2:#0a1128;--blue:#2563eb;--blue2:#3b82f6;--ink:#0b1220;--muted:#5b6472;--line:#e6e9f0;--bg:#fff;--soft:#f5f5f7}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--font-inter),system-ui,-apple-system,"Segoe UI",sans-serif;color:#171717;background:#fff;line-height:1.5;font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;font-family:var(--font-geist),system-ui,-apple-system,"Segoe UI",sans-serif;color:#171717;background:#fff;line-height:1.5;font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:none}
 h1,h2{line-height:1.1;letter-spacing:-.04em;margin:0;font-weight:600}
 .h1{font-size:36px;line-height:1.1;letter-spacing:-.04em;font-weight:600}
