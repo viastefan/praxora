@@ -4,13 +4,15 @@ import Link from "next/link";
 import {
   APPOINTMENT_SUGGESTIONS,
   buildReplyEmail,
+  captureLeadSource,
   ensureProjectForLead,
-  loadMailSettings,
   PROBLEM_SUGGESTIONS,
   saveLead,
+  updateLead,
   type Branch,
   type Lead,
 } from "../lib/leads";
+import { deliverLead, leadEndpointConfigured } from "../lib/leadDelivery";
 
 const BRANCHES: Branch[] = ["Praxis", "Immobilienbüro", "Massage & Wellness", "Gebäudereinigung"];
 const STEPS = ["Branche", "Name", "Betrieb", "E-Mail", "Telefon", "Problem", "Wunschtermin"];
@@ -27,6 +29,7 @@ export default function MiniAuditForm({ branch = "" }: { branch?: string }) {
     preferredAppointment: "",
   });
   const [done, setDone] = useState<Lead | null>(null);
+  const [sending, setSending] = useState(false);
 
   const set = (patch: Partial<typeof data>) => setData((d) => ({ ...d, ...patch }));
   const canNext =
@@ -38,7 +41,7 @@ export default function MiniAuditForm({ branch = "" }: { branch?: string }) {
     : step === 5 ? data.problem.trim().length > 2
     : data.preferredAppointment.trim().length > 2;
 
-  function submit() {
+  async function submit() {
     const lead: Lead = {
       id: `lead-${Date.now().toString(36)}`,
       createdAt: new Date().toISOString(),
@@ -51,27 +54,63 @@ export default function MiniAuditForm({ branch = "" }: { branch?: string }) {
       preferredAppointment: data.preferredAppointment.trim(),
       status: "Neu",
       replyEmail: "",
+      source: captureLeadSource(),
+      deliveryStatus: "lokal",
     };
     lead.replyEmail = buildReplyEmail(lead);
+    // Erst lokal sichern — der Lead geht nie verloren, auch wenn die
+    // Übermittlung an den Endpoint danach fehlschlägt.
     saveLead(lead);
     ensureProjectForLead(lead);
     setDone(lead);
+    if (leadEndpointConfigured()) {
+      setSending(true);
+      const result = await deliverLead(lead);
+      const patch: Partial<Lead> =
+        result.status === "gesendet"
+          ? { deliveryStatus: "gesendet", deliveryAt: result.at, deliveryError: "" }
+          : { deliveryStatus: "fehler", deliveryAt: result.at, deliveryError: result.error || "Übermittlung fehlgeschlagen." };
+      const next = updateLead(lead.id, patch);
+      setDone(next.find((l) => l.id === lead.id) || { ...lead, ...patch });
+      setSending(false);
+    }
   }
 
   if (done) {
-    const mail = loadMailSettings();
+    const endpointReady = leadEndpointConfigured();
     return (
       <div>
         <div className="card">
-          <span className="pill">Anfrage ist da — danke!</span>
-          <h3 style={{ marginTop: 12 }}>Deine individuelle Antwort ist fertig.</h3>
+          <span className="pill">Anfrage gespeichert — danke!</span>
+          <h3 style={{ marginTop: 12 }}>Deine individuelle Antwort ist als Entwurf fertig.</h3>
           <p style={{ marginTop: 8 }}>
-            Wir haben dir eine E-Mail erstellt — mit deiner Branche, deinem Problem, deinem Wunschtermin
-            ({done.preferredAppointment}), den nächsten Schritten und den Preisen im Überblick.{" "}
-            {mail.resendKeyConfigured
-              ? "Sie wird an dich und an Praxio geschickt."
-              : "Hinweis (Demo): In dieser statischen Version wird die E-Mail als Entwurf erzeugt und im Admin-Panel gespeichert — der echte Versand über Resend startet, sobald der Resend-Key im Admin-Panel eingetragen ist."}
+            Wir haben aus deinen Angaben eine Antwort-Mail erstellt — mit deiner Branche, deinem Problem,
+            deinem Wunschtermin ({done.preferredAppointment}), den nächsten Schritten und den Preisen im Überblick.
+            Den Entwurf siehst du unten.
           </p>
+          {sending && (
+            <p style={{ marginTop: 8 }}>Deine Anfrage wird gerade an uns übermittelt …</p>
+          )}
+          {!sending && done.deliveryStatus === "gesendet" && (
+            <p style={{ marginTop: 8 }}>
+              Deine Anfrage ist bei uns eingegangen. Wir melden uns zu deinem Wunschtermin
+              ({done.preferredAppointment}) bei dir.
+            </p>
+          )}
+          {!sending && done.deliveryStatus === "fehler" && (
+            <p style={{ marginTop: 8 }}>
+              <b>Wichtiger Hinweis:</b> Die Übermittlung an uns hat gerade nicht geklappt. Deine Angaben sind in
+              diesem Browser gespeichert, erreichen uns so aber nicht. Schreib uns bitte kurz direkt an{" "}
+              <b>hallo@praxio-dach.de</b> — dann geht nichts verloren.
+            </p>
+          )}
+          {!sending && done.deliveryStatus !== "gesendet" && done.deliveryStatus !== "fehler" && !endpointReady && (
+            <p style={{ marginTop: 8 }}>
+              <b>Wichtiger Hinweis:</b> Diese Website übermittelt Anfragen noch nicht automatisch an uns — deine
+              Angaben werden nur in diesem Browser gespeichert. Wenn du sicher gehen willst, schreib uns bitte
+              zusätzlich kurz an <b>hallo@praxio-dach.de</b>.
+            </p>
+          )}
           <div style={{ marginTop: 20, background: "#f5f5f7", borderRadius: 16, padding: 18, whiteSpace: "pre-wrap", fontSize: 14, lineHeight: 1.6 }}>
             {done.replyEmail}
           </div>
@@ -172,10 +211,10 @@ export default function MiniAuditForm({ branch = "" }: { branch?: string }) {
         {step < 7 && <button type="button" className="btn" disabled={!canNext} onClick={() => setStep(step + 1)} style={{ opacity: canNext ? 1 : 0.5 }}>
           {step === 4 ? "Weiter" : "Weiter"}
         </button>}
-        {step === 7 && <button type="button" className="btn" onClick={submit}>Anfrage absenden</button>}
+        {step === 7 && <button type="button" className="btn" disabled={sending} onClick={submit} style={{ opacity: sending ? 0.5 : 1 }}>{sending ? "Wird übermittelt …" : "Anfrage absenden"}</button>}
         {step === 4 && <button type="button" className="btn ghost" onClick={() => { set({ phone: "" }); setStep(5); }}>Überspringen</button>}
       </div>
-      <p style={{ fontSize: 13, color: "#5b6472", marginTop: 14 }}>Kein Verkaufsdruck. Deine Daten werden nur zur Beantwortung deiner Anfrage genutzt. Demo-Hinweis: In dieser statischen Version werden Anfragen lokal in deinem Browser gespeichert.</p>
+      <p style={{ fontSize: 13, color: "#5b6472", marginTop: 14 }}>Kein Verkaufsdruck. Deine Daten werden nur zur Beantwortung deiner Anfrage genutzt.{leadEndpointConfigured() ? "" : " Hinweis: In dieser Version werden Anfragen zusätzlich lokal in deinem Browser gespeichert."}</p>
     </div>
   );
 }

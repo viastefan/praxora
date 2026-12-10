@@ -5,10 +5,18 @@ import {
   loadLeads,
   loadMailSettings,
   saveMailSettings,
+  sourceSummary,
   updateLead,
   type Branch,
   type Lead,
 } from "../../lib/leads";
+import { leadEndpointConfigured } from "../../lib/leadDelivery";
+
+function deliveryLabel(l: Lead): { text: string; isError: boolean } {
+  if (l.deliveryStatus === "gesendet") return { text: "Übermittlung: an Endpoint gesendet ✓", isError: false };
+  if (l.deliveryStatus === "fehler") return { text: `Übermittlung: FEHLER — ${l.deliveryError || "fehlgeschlagen"} (Lead nur lokal gespeichert)`, isError: true };
+  return { text: "Übermittlung: nur lokal gespeichert", isError: false };
+}
 
 const BRANCH_FILTERS: (Branch | "Alle")[] = ["Alle", "Praxis", "Immobilienbüro", "Massage & Wellness", "Gebäudereinigung"];
 
@@ -48,7 +56,7 @@ export default function Admin() {
   return (
     <section><div className="container">
       <h1 className="h1">Posteingang.</h1>
-      <p className="lead" style={{ marginTop: 12 }}>Alle Anfragen verwalten, einsehen und beantworten. Demo-Hinweis: In dieser statischen Version liegen Anfragen nur lokal in diesem Browser — kein Server, keine echten Kundendaten.</p>
+      <p className="lead" style={{ marginTop: 12 }}>Alle Anfragen verwalten, einsehen und beantworten. Hinweis: Dieses Panel speichert in diesem Browser — ob Anfragen dich zusätzlich per Endpoint erreichen, zeigt die Karte „Lead-Strecke" unten.</p>
 
       <div className="card" style={{ marginTop: 32 }}>
         <h3>Mail-Einstellungen</h3>
@@ -64,6 +72,31 @@ export default function Admin() {
         </div>
         <button className="btn" type="button" onClick={saveMail}>Mail-Einstellungen speichern</button>
         {saved && <p style={{ marginTop: 10, color: "#2563eb" }}>{saved}</p>}
+      </div>
+
+      <div className="card" style={{ marginTop: 24 }}>
+        <h3>Lead-Strecke (Mini-Audit)</h3>
+        {leadEndpointConfigured() ? (
+          <p style={{ marginTop: 6 }}>
+            Versand eingerichtet: Neue Mini-Audit-Anfragen werden beim Absenden zusätzlich an den konfigurierten
+            Lead-Endpoint übermittelt (Env <code>NEXT_PUBLIC_LEAD_ENDPOINT</code>). Der Übermittlungs-Status steht an
+            jeder Anfrage unten; Fehler werden dort ehrlich angezeigt, die Anfrage bleibt dann lokal gespeichert.
+          </p>
+        ) : (
+          <>
+            <p style={{ marginTop: 6 }}>
+              <b>Versand nicht eingerichtet — Leads nur lokal.</b> Neue Mini-Audit-Anfragen werden derzeit nur in
+              diesem Browser gespeichert und <b>nicht</b> an dich übermittelt — wer das Formular auf einem anderen
+              Gerät ausfüllt, erreicht dich nicht.
+            </p>
+            <p style={{ marginTop: 6 }}>
+              Zum Anschließen: Lead-Endpoint bereitstellen (nimmt die Anfragen entgegen und versendet per Resend die
+              Benachrichtigung + die individuelle Antwort), dessen URL als <code>NEXT_PUBLIC_LEAD_ENDPOINT</code> im
+              Vercel-Projekt setzen und neu deployen. Der Resend-Key gehört serverseitig in die Env des Endpoints —
+              nie in diese Website. Anleitung: <code>docs/lead-strecke.md</code> im Repo.
+            </p>
+          </>
+        )}
       </div>
 
       <div style={{ marginTop: 24 }}>
@@ -89,6 +122,8 @@ export default function Admin() {
               <p style={{ marginTop: 8 }}><b>Wunschtermin:</b> {l.preferredAppointment}</p>
               <p><b>Größtes Problem heute:</b> {l.problem}</p>
               <p style={{ fontSize: 13, marginTop: 8 }}>{l.email}{l.phone ? ` · ${l.phone}` : ""}</p>
+              <p style={{ fontSize: 13, marginTop: 8 }}><b>Herkunft:</b> {sourceSummary(l.source)}</p>
+              <p style={{ fontSize: 13, marginTop: 4, color: deliveryLabel(l).isError ? "#b91c1c" : "#5b6472" }}>{deliveryLabel(l).text}</p>
             </div>
           ))}
         </div>
@@ -97,7 +132,20 @@ export default function Admin() {
       {selected && (
         <div className="card" style={{ marginTop: 32 }}>
           <h3>Anfrage: {selected.business || selected.name}</h3>
-          <p style={{ marginTop: 8, whiteSpace: "pre-wrap", fontSize: 14, lineHeight: 1.6, background: "#f5f5f7", borderRadius: 14, padding: 16 }}>
+          <div style={{ marginTop: 10, fontSize: 13, color: "#5b6472", lineHeight: 1.7 }}>
+            <p><b style={{ color: "inherit" }}>Herkunft:</b> {sourceSummary(selected.source)}</p>
+            {selected.source && (
+              <>
+                <p>UTM: source={selected.source.utmSource || "—"} · medium={selected.source.utmMedium || "—"} · campaign={selected.source.utmCampaign || "—"} · content={selected.source.utmContent || "—"}</p>
+                <p>Referrer: {selected.source.referrer || "—"} · Einstiegsseite: {selected.source.landingPage || "—"} · Erfasst: {new Date(selected.source.capturedAt).toLocaleString("de-DE")}</p>
+              </>
+            )}
+            <p style={{ color: deliveryLabel(selected).isError ? "#b91c1c" : undefined }}>
+              {deliveryLabel(selected).text}
+              {selected.deliveryAt ? ` (${new Date(selected.deliveryAt).toLocaleString("de-DE")})` : ""}
+            </p>
+          </div>
+          <p style={{ marginTop: 12, whiteSpace: "pre-wrap", fontSize: 14, lineHeight: 1.6, background: "#f5f5f7", borderRadius: 14, padding: 16 }}>
             {selected.replyEmail || "Noch keine individuelle Antwort erstellt."}
           </p>
           <div className="field" style={{ marginTop: 16 }}>

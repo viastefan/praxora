@@ -7,6 +7,26 @@
 
 export type Branch = "Praxis" | "Immobilienbüro" | "Massage & Wellness" | "Gebäudereinigung";
 
+// Herkunft eines Leads nach der Lead-Konvention (siehe
+// your_files/lead-system-konzept.md): UTM-Parameter + Referrer +
+// Einstiegsseite des ersten Seitenaufrufs der Session.
+export interface LeadSource {
+  utmSource: string;
+  utmMedium: string;
+  utmCampaign: string;
+  utmContent: string;
+  referrer: string;
+  landingPage: string;
+  capturedAt: string;
+}
+
+// Übermittlung an den Lead-Endpoint (lib/leadDelivery.ts):
+// "lokal" = nur in diesem Browser gespeichert (Endpoint nicht eingerichtet
+// oder noch nicht versucht), "gesendet" = Endpoint hat den Lead angenommen,
+// "fehler" = Endpoint hat abgelehnt / war nicht erreichbar — der Lead bleibt
+// dann lokal gespeichert und der Admin zeigt den Fehler ehrlich an.
+export type LeadDeliveryStatus = "lokal" | "gesendet" | "fehler";
+
 export interface Lead {
   id: string;
   createdAt: string;
@@ -20,6 +40,10 @@ export interface Lead {
   status: "Neu" | "Beantwortet" | "Im Gespräch" | "Pilot" | "Abgeschlossen";
   replyEmail?: string;
   replySentAt?: string;
+  source?: LeadSource;
+  deliveryStatus?: LeadDeliveryStatus;
+  deliveryAt?: string;
+  deliveryError?: string;
 }
 
 export interface Project {
@@ -51,6 +75,70 @@ const LEADS_KEY = "praxio.leads.v1";
 const PROJECTS_KEY = "praxio.projects.v1";
 const ACCOUNT_KEY = "praxio.account.v1";
 const MAIL_KEY = "praxio.mail.v1";
+const SOURCE_KEY = "praxio.leadSource.v1";
+
+function readLeadSourceFromPage(): LeadSource {
+  const empty: LeadSource = {
+    utmSource: "",
+    utmMedium: "",
+    utmCampaign: "",
+    utmContent: "",
+    referrer: "",
+    landingPage: "",
+    capturedAt: new Date().toISOString(),
+  };
+  if (typeof window === "undefined") return empty;
+  const params = new URLSearchParams(window.location.search);
+  const clean = (v: string | null) => (v || "").trim().slice(0, 300);
+  return {
+    utmSource: clean(params.get("utm_source")),
+    utmMedium: clean(params.get("utm_medium")),
+    utmCampaign: clean(params.get("utm_campaign")),
+    utmContent: clean(params.get("utm_content")),
+    referrer: clean(document.referrer),
+    landingPage: clean(window.location.pathname),
+    capturedAt: new Date().toISOString(),
+  };
+}
+
+// First-Touch-Erfassung: Die Herkunft des ersten Seitenaufrufs der Session
+// wird in der sessionStorage festgehalten, damit UTM-Parameter der
+// Einstiegsseite nicht verloren gehen, wenn der Besucher erst durch die
+// Website klickt und später das Mini-Audit absendet. Wird von
+// components/LeadSourceTracker.tsx auf jeder Seite beim Laden aufgerufen
+// und beim Absenden erneut (falls der Einstieg direkt auf dem Formular war).
+export function captureLeadSource(): LeadSource {
+  if (typeof window !== "undefined") {
+    try {
+      const raw = sessionStorage.getItem(SOURCE_KEY);
+      if (raw) return JSON.parse(raw) as LeadSource;
+    } catch {
+      // defekte Session-Daten ignorieren und frisch erfassen
+    }
+  }
+  const source = readLeadSourceFromPage();
+  if (typeof window !== "undefined") {
+    try {
+      sessionStorage.setItem(SOURCE_KEY, JSON.stringify(source));
+    } catch {
+      // sessionStorage nicht verfügbar — Herkunft nur für diesen Lead nutzen
+    }
+  }
+  return source;
+}
+
+// Kurze Herkunfts-Zeile für Listen, z. B. „instagram · Kampagne:
+// praxiodach_miniaudit" oder „direkt / unbekannt".
+export function sourceSummary(source?: LeadSource): string {
+  if (!source || (!source.utmSource && !source.utmMedium && !source.utmCampaign && !source.referrer)) {
+    return "direkt / unbekannt";
+  }
+  const parts: string[] = [];
+  if (source.utmSource) parts.push(source.utmSource);
+  if (source.utmCampaign) parts.push(`Kampagne: ${source.utmCampaign}`);
+  if (!source.utmSource && source.referrer) parts.push(`Verweis: ${source.referrer}`);
+  return parts.join(" · ") || "direkt / unbekannt";
+}
 
 export function loadLeads(): Lead[] {
   if (typeof window === "undefined") return [];
