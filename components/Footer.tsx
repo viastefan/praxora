@@ -20,7 +20,7 @@ export default function Footer() {
               <strong style={{ fontSize: 18, letterSpacing: "-.02em" }}>Praxio</strong>
               <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: ".08em", border: "1px solid rgba(255,255,255,.6)", borderRadius: 999, padding: "2px 7px" }}>DACH</span>
             </Link>
-            <p style={{ marginTop: 14, maxWidth: 480, lineHeight: 1.45 }}>Praxio entwickelt individuelle Apps, Backends und Terminbuchung für Praxen, Immobilienbüros sowie Massage- und Wellness-Studios in Deutschland, Österreich und der Schweiz.</p>
+            <p style={{ marginTop: 14, maxWidth: 480, lineHeight: 1.45 }}>Praxio entwickelt individuelle Apps, Backends und Terminbuchung für Praxen, Immobilienbüros, Massage- und Wellness-Studios sowie Gebäudereinigung in Deutschland, Österreich und der Schweiz.</p>
           </div>
           <div>
             <h4 style={{ color: "#fff" }}>Newsletter — einmal im Monat, kurz &amp; ruhig.</h4>
@@ -40,7 +40,7 @@ export default function Footer() {
             <h4>Leistungen</h4><Link href="/leistungen">Kunden-App</Link><Link href="/leistungen">Backend &amp; Kalender</Link><Link href="/leistungen">Terminbuchung</Link><Link href="/leistungen">Website &amp; SEO</Link>
           </div>
           <div>
-            <h4>Branchen</h4><Link href="/branchen">Physiotherapie</Link><Link href="/branchen">Zahnarztpraxen</Link><Link href="/branchen">Hausarztpraxen</Link><Link href="/branchen">Immobilienbüros</Link><Link href="/branchen">Massage &amp; Wellness</Link>
+            <h4>Branchen</h4><Link href="/branchen">Physiotherapie</Link><Link href="/branchen">Zahnarztpraxen</Link><Link href="/branchen">Hausarztpraxen</Link><Link href="/branchen">Immobilienbüros</Link><Link href="/branchen">Massage &amp; Wellness</Link><Link href="/branchen">Gebäudereinigung</Link>
           </div>
           <div>
             <h4>Service</h4><Link href="/mini-audit">Mini-Audit anfragen</Link><Link href="/konto">Kundenkonto &amp; Projekte</Link><Link href="/admin">Admin-Panel (Posteingang)</Link><Link href="/preise">Preise</Link><Link href="/blog">Blog</Link>

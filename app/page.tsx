@@ -32,12 +32,13 @@ export default function Home() {
       <BookSection />
 
       <section id="branchen"><div className="container">
-        <h2 className="h2">Gebaut für drei Branchen.<br />Bis ins Detail.</h2>
+        <h2 className="h2">Gebaut für vier Branchen.<br />Bis ins Detail.</h2>
         <p className="lead" style={{ marginTop: 10 }}>Jede Branche bekommt die App und das Backend, die sie wirklich braucht.</p>
-        <div className="grid3" style={{ marginTop: 20 }}>
+        <div className="grid3" style={{ marginTop: 20, gridTemplateColumns: "repeat(2, 1fr)" }}>
           <div className="branch"><img src={HERO_IMAGES.PRAXIS} alt="Praxis — Patientin bucht ihren Termin in der App" /><h3>Praxen</h3><div className="mini-tags"><span>Physio</span><span>Zahnarzt</span><span>Hausarzt</span></div><p>Terminbuchung, Rezept-Upload und Anamnese — als eigene App mit Backend für Kalender und Warteliste.</p><p style={{ marginTop: 8 }}><Link href="/mini-audit" className="text-link">Mini-Audit für Praxen starten →</Link></p></div>
           <div className="branch"><img src={HERO_IMAGES.APP} alt="Immobilienbüro — Besichtigung wird in der App gebucht" /><h3>Immobilienbüros</h3><div className="mini-tags"><span>Makler</span><span>Verwaltung</span><span>Besichtigung</span></div><p>Besichtigungen, die Interessenten selbst buchen — jede Anfrage landet sortiert in deinem Backend.</p><p style={{ marginTop: 8 }}><Link href="/mini-audit" className="text-link">Mini-Audit für Immobilienbüros starten →</Link></p></div>
           <div className="branch"><img src={HERO_IMAGES.BACKEND} alt="Massage-Studio — Kalender und Nachrücker im Dashboard" /><h3>Massage &amp; Wellness</h3><div className="mini-tags"><span>Studios</span><span>Therapeuten</span><span>Gutscheine</span></div><p>Behandlungen und Gutscheine online buchen, Stammkunden automatisch erinnern — kein Termin bleibt leer.</p><p style={{ marginTop: 8 }}><Link href="/mini-audit" className="text-link">Mini-Audit für Massage &amp; Wellness starten →</Link></p></div>
+          <div className="branch"><img src={HERO_IMAGES.BACKEND} alt="Gebäudereinigung — Objekte, Teams und Einsätze im Dashboard" /><h3>Gebäudereinigung</h3><div className="mini-tags"><span>Objekte</span><span>Teams</span><span>Einsätze</span></div><p>Anfragen digital annehmen, Einsätze und Objekte in einem Backend planen — Rückmeldungen der Kunden landen sortiert bei dir, nicht im Postfach-Chaos.</p><p style={{ marginTop: 8 }}><Link href="/mini-audit" className="text-link">Mini-Audit für Gebäudereinigung starten →</Link></p></div>
         </div>
       </div></section>
 
@@ -52,7 +53,7 @@ export default function Home() {
             <div className="browser-bar"><span className="browser-dot" /><span className="browser-dot" /><span className="browser-dot" /><span className="browser-url">deine-praxis.de</span></div>
             <div className="browser-body">
               <img src={HERO_IMAGES.PRAXIS} alt="Echte Website einer Praxis — Desktop-Ansicht, hell und modern" />
-              <div className="browser-hero"><strong>Dein Betrieb. Deine App. Dein Backend.</strong><span>Gebaut für Praxen, Immobilienbüros und Studios.</span><br /><span className="mini-cta">Mini-Audit buchen</span></div>
+              <div className="browser-hero"><strong>Dein Betrieb. Deine App. Dein Backend.</strong><span>Gebaut für Praxen, Immobilienbüros, Studios und Reinigungsbetriebe.</span><br /><span className="mini-cta">Mini-Audit buchen</span></div>
             </div>
           </div>
           <div className="showcase-portal">
