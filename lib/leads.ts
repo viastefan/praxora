@@ -43,8 +43,8 @@ export interface Account {
 }
 
 export const ADMIN_EMAILS = [
-  "stefan.dierenberger@viawen.com",
-  "diernbergerstefan8@gmail.com",
+  "stefandirnberger@viawen.com",
+  "dirnbergerstefan8@gmail.com",
 ];
 
 const LEADS_KEY = "praxio.leads.v1";

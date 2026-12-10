@@ -12,7 +12,7 @@ const STEPS = [
     h1a: "Dein Betrieb.",
     h1b: "Deine App.",
     h1c: "Dein Backend.",
-    sub: "Gebaut für Praxen, Immobilienbüros und Studios.",
+    sub: "Gebaut für Praxen, Immobilienbüros, Studios und Reinigungsbetriebe.",
     stats: [
       { v: "64 %", l: "buchen Termine online" },
       { v: "24 / 7", l: "Buchung — auch nach Feierabend" },
@@ -49,11 +49,26 @@ const STEPS = [
       { v: "6 Wochen", l: "bis zum Pilot" },
     ],
   },
+  {
+    key: "reinigung",
+    img: HERO_IMAGES.BACKEND,
+    alt: "Gebäudereinigung — Objekte, Teams und Einsätze im Dashboard",
+    eyebrow: "Gebäudereinigung",
+    h1a: "Dein Reinigungsbetrieb.",
+    h1b: "Anfragen digital.",
+    h1c: "Ein System.",
+    sub: "Anfragen online annehmen, Objekte und Einsätze in einem Backend planen — Rückmeldungen landen sortiert bei dir.",
+    stats: [
+      { v: "24 / 7", l: "Anfragen — auch nach Feierabend" },
+      { v: "1 System", l: "Objekte, Teams & Einsätze" },
+      { v: "6 Wochen", l: "bis zum Pilot" },
+    ],
+  },
 ];
 
 const GLASS_ITEMS = [
   { tag: "Live-Projekt", title: "kassin-energieberatung.de", text: "Website live — jetzt Anfragen sichtbar machen.", img: HERO_IMAGES.PRAXIS },
-  { tag: "Pilotplätze", title: "Berlin · Wien · Zürich", text: "Pilotplätze für Praxen, Immobilienbüros und Studios.", img: HERO_IMAGES.APP },
+  { tag: "Pilotplätze", title: "Berlin · Wien · Zürich", text: "Pilotplätze für Praxen, Immobilienbüros, Studios und Reinigungsbetriebe.", img: HERO_IMAGES.APP },
   { tag: "Aus dem Blog", title: "PWA statt App-Store", text: "Warum Patienten keinen Download brauchen.", img: HERO_IMAGES.BACKEND },
 ];
 
@@ -101,7 +116,7 @@ export default function Hero() {
       const total = el.offsetHeight - window.innerHeight;
       const p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
       setProgress(p);
-      setStep(p < 0.36 ? 0 : p < 0.7 ? 1 : 2);
+      setStep(p < 0.27 ? 0 : p < 0.52 ? 1 : p < 0.77 ? 2 : 3);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -219,7 +234,7 @@ export default function Hero() {
                   const el = wrapRef.current;
                   if (!el) return;
                   const total = el.offsetHeight - window.innerHeight;
-                  window.scrollTo({ top: el.offsetTop + total * (i === 0 ? 0.05 : i === 1 ? 0.5 : 0.95), behavior: "smooth" });
+                  window.scrollTo({ top: el.offsetTop + total * [0.05, 0.37, 0.68, 0.95][i], behavior: "smooth" });
                 }}
               >
                 {st.eyebrow}
