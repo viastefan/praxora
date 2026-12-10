@@ -40,7 +40,7 @@ export default function Footer() {
             <h4>Leistungen</h4><Link href="/leistungen">Kunden-App</Link><Link href="/leistungen">Backend &amp; Kalender</Link><Link href="/leistungen">Terminbuchung</Link><Link href="/leistungen">Website &amp; SEO</Link>
           </div>
           <div>
-            <h4>Branchen</h4><Link href="/branchen">Physiotherapie</Link><Link href="/branchen">Zahnarztpraxen</Link><Link href="/branchen">Hausarztpraxen</Link><Link href="/branchen">Immobilienbüros</Link><Link href="/branchen">Massage &amp; Wellness</Link><Link href="/gebaeudereinigung-website-app">Gebäudereinigung</Link>
+            <h4>Branchen</h4><Link href="/branchen">Physiotherapie</Link><Link href="/branchen">Zahnarztpraxen</Link><Link href="/branchen">Hausarztpraxen</Link><Link href="/branchen">Immobilienbüros</Link><Link href="/branchen">Massage &amp; Wellness</Link><Link href="/branchen">Gebäudereinigung</Link>
           </div>
           <div>
             <h4>Service</h4><Link href="/mini-audit">Mini-Audit anfragen</Link><Link href="/konto">Kundenkonto &amp; Projekte</Link><Link href="/admin">Admin-Panel (Posteingang)</Link><Link href="/preise">Preise</Link><Link href="/blog">Blog</Link>
@@ -52,7 +52,7 @@ export default function Footer() {
         </div>
         <div style={{ borderTop: "1px solid rgba(255,255,255,.12)", marginTop: 32, paddingTop: 22 }}>
           <strong style={{ color: "#fff" }}>Fragen zu einem Projekt?</strong>
-          <p style={{ marginTop: 8, lineHeight: 1.45 }}>Anfragen laufen über das Mini-Audit-Formular und werden innerhalb von 1 Werktag beantwortet. Persönlicher Kontakt: hallo@praxio-dach.de — bitte prüfe vor der Veröffentlichung, ob diese Adresse frei ist. Wir bauen keine Standard-Software, sondern die App und das Backend, die genau zu deiner Branche passen: Buchung ohne Anruf, Rezept-Upload, Anamnese, Erinnerungen, Recall und Nachrücker — für Reinigungsbetriebe: Anfragen, Aufträge, Touren und Verträge. Hosting in Deutschland, DSGVO-konform, ohne US-Tracker.</p>
+          <p style={{ marginTop: 8, lineHeight: 1.45 }}>Anfragen laufen über das Mini-Audit-Formular und werden innerhalb von 1 Werktag beantwortet. Persönlicher Kontakt: hallo@praxio-dach.de — bitte prüfe vor der Veröffentlichung, ob diese Adresse frei ist. Wir bauen keine Standard-Software, sondern die App und das Backend, die genau zu deiner Branche passen: Buchung ohne Anruf, Rezept-Upload, Anamnese, Erinnerungen, Recall und Nachrücker. Hosting in Deutschland, DSGVO-konform, ohne US-Tracker.</p>
           <p style={{ marginTop: 12 }}>© 2026 Praxio. Alle Rechte vorbehalten.</p>
         </div>
       </div>

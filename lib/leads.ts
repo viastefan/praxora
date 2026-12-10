@@ -43,8 +43,8 @@ export interface Account {
 }
 
 export const ADMIN_EMAILS = [
-  "stefan.dierenberger@viawen.com",
-  "diernbergerstefan8@gmail.com",
+  "stefandirnberger@viawen.com",
+  "dirnbergerstefan8@gmail.com",
 ];
 
 const LEADS_KEY = "praxio.leads.v1";
@@ -167,10 +167,10 @@ export const PROBLEM_SUGGESTIONS: Record<string, string[]> = {
     "Stammkunden werden nicht erinnert",
   ],
   "Gebäudereinigung": [
-    "Anrufe verpasst, während das Team vor Ort ist",
-    "Anfrage für einen neuen Vertrag geht verloren",
-    "Lücke im Tourenplan bleibt leer",
-    "Angebote und Verträge nur in Excel",
+    "Anfragen nur per Telefon und E-Mail",
+    "Einsatzplanung auf Papier oder in Excel",
+    "Keine Übersicht über Objekte und Teams",
+    "Rückmeldungen der Kunden gehen unter",
   ],
 };
 

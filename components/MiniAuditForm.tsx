@@ -102,7 +102,7 @@ export default function MiniAuditForm({ branch = "" }: { branch?: string }) {
       {step === 0 && (
         <div>
           <h3 style={{ fontSize: 26 }}>In welcher Branche bist du?</h3>
-          <div className="grid4" style={{ marginTop: 20 }}>
+          <div className="grid3" style={{ marginTop: 20, gridTemplateColumns: "repeat(2, 1fr)" }}>
             {BRANCHES.map((b) => (
               <button key={b} type="button" onClick={() => set({ branch: b })}
                 style={{ textAlign: "left", cursor: "pointer", borderRadius: 20, padding: 20, border: data.branch === b ? "2px solid #2563eb" : "1px solid #e6e9f0", background: data.branch === b ? "#eef4ff" : "#fff", font: "inherit", fontWeight: 600 }}>

@@ -12,7 +12,7 @@ const STEPS = [
     h1a: "Dein Betrieb.",
     h1b: "Deine App.",
     h1c: "Dein Backend.",
-    sub: "Gebaut für Praxen, Immobilienbüros, Studios und Gebäudereinigung.",
+    sub: "Gebaut für Praxen, Immobilienbüros, Studios und Reinigungsbetriebe.",
     stats: [
       { v: "64 %", l: "buchen Termine online" },
       { v: "24 / 7", l: "Buchung — auch nach Feierabend" },
@@ -52,15 +52,15 @@ const STEPS = [
   {
     key: "reinigung",
     img: HERO_IMAGES.BACKEND,
-    alt: "Gebäudereinigung — Anfragen, Objekte und Touren im Dashboard",
+    alt: "Gebäudereinigung — Objekte, Teams und Einsätze im Dashboard",
     eyebrow: "Gebäudereinigung",
     h1a: "Dein Reinigungsbetrieb.",
-    h1b: "Aufträge sortiert.",
-    h1c: "Touren voll.",
-    sub: "Anfragen sortiert, Touren voll, Verträge im Blick — Website, App und Backend für deine Reinigungsfirma.",
+    h1b: "Anfragen digital.",
+    h1c: "Ein System.",
+    sub: "Anfragen online annehmen, Objekte und Einsätze in einem Backend planen — Rückmeldungen landen sortiert bei dir.",
     stats: [
-      { v: "PWA", l: "Anfrage ohne App-Store" },
-      { v: "24 / 7", l: "Anfrage möglich, auch abends" },
+      { v: "24 / 7", l: "Anfragen — auch nach Feierabend" },
+      { v: "1 System", l: "Objekte, Teams & Einsätze" },
       { v: "6 Wochen", l: "bis zum Pilot" },
     ],
   },
@@ -68,7 +68,7 @@ const STEPS = [
 
 const GLASS_ITEMS = [
   { tag: "Live-Projekt", title: "kassin-energieberatung.de", text: "Website live — jetzt Anfragen sichtbar machen.", img: HERO_IMAGES.PRAXIS },
-  { tag: "Pilotplätze", title: "Berlin · Wien · Zürich", text: "Pilotplätze für Praxen, Immobilienbüros und Studios.", img: HERO_IMAGES.APP },
+  { tag: "Pilotplätze", title: "Berlin · Wien · Zürich", text: "Pilotplätze für Praxen, Immobilienbüros, Studios und Reinigungsbetriebe.", img: HERO_IMAGES.APP },
   { tag: "Neue Branche", title: "Gebäudereinigung", text: "Anfragen sortiert. Touren voll. Verträge im Blick.", img: HERO_IMAGES.BACKEND },
   { tag: "Aus dem Blog", title: "PWA statt App-Store", text: "Warum Patienten keinen Download brauchen.", img: HERO_IMAGES.BACKEND },
 ];
@@ -235,7 +235,7 @@ export default function Hero() {
                   const el = wrapRef.current;
                   if (!el) return;
                   const total = el.offsetHeight - window.innerHeight;
-                  window.scrollTo({ top: el.offsetTop + total * (i === 0 ? 0.05 : i === 1 ? 0.36 : i === 2 ? 0.68 : 0.95), behavior: "smooth" });
+                  window.scrollTo({ top: el.offsetTop + total * [0.05, 0.37, 0.68, 0.95][i], behavior: "smooth" });
                 }}
               >
                 {st.eyebrow}
