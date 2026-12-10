@@ -5,7 +5,7 @@ const posts = [
   { t: "Warum das Telefon in der Praxis so viel kostet", d: "Jeder verpasste Anruf ist eine verlorene Anfrage. Wie Online-Buchung, Erinnerungen und Nachrücker den Alltag ruhiger machen.", href: "/blog/telefon-kosten-praxis" },
   { t: "Was eine eigene App für einen Reinigungsbetrieb konkret verändert", d: "Anfragen in einem Schritt, Termine und Status im Kundenportal, wiederkehrende Einsätze automatisch: was eine eigene App im Reinigungsbetrieb wirklich verändert.", href: "/blog/eigene-app-reinigungsbetrieb" },
   { t: "PWA statt App-Store: Warum Patienten keinen Download wollen", d: "Link öffnen, Termin wählen, fertig. Warum ein Portal im Browser für Praxen oft besser funktioniert als eine native App." },
-  { t: "No-Shows: Was ein leerer Termin wirklich kostet", d: "Ein freier Slot ist nicht nur Leerlauf — er kostet Umsatz und Planung. Wie Warteliste und automatisches Nachrücken helfen." },
+  { t: "No-Shows: Was ein leerer Termin wirklich kostet — und was deine App dagegen tut", d: "Ein freier Slot ist nicht nur Leerlauf — er kostet Umsatz und Planung. Wie Buchungs-Bestätigung, Erinnerungen und eine Warteliste, die automatisch nachrückt, Ausfälle seltener machen.", href: "/blog/terminausfaelle-no-shows-praxis" },
   { t: "DSGVO & BFSG: Was bei der Online-Buchung wirklich zählt", d: "Gesundheitsdaten, AV-Vertrag, Barrierefreiheit: die wichtigsten Punkte, ohne Juristen-Deutsch." },
 ];
 export default function Blog() {
